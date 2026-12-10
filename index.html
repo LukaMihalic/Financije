@@ -86,26 +86,37 @@ label.switch input{width:22px;height:22px;margin:0;flex:none}
 .seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;color:var(--text);cursor:pointer}
 .seg button.on{background:var(--card);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-/* ---------- financijski ljubimac ---------- */
-.pet-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
-.pet-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
-.pet-txt .small{line-height:1.35}
-.pet-name{font-weight:700;color:var(--text)}
-.pet{position:relative;flex:none;width:84px;height:84px;margin:-6px -4px -8px 0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pet svg{width:100%;height:100%;display:block;transform-origin:50% 90%;animation:petBob 3.2s ease-in-out infinite}
-.pet.mood-sad svg{animation-duration:5.5s}
-.pet.mood-happy svg{animation-duration:2.2s}
-.pet.poke svg{animation:petJump .55s ease}
-@keyframes petBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1.5deg)}}
-@keyframes petJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.06,.96)}70%{transform:translateY(0) scale(.96,1.05)}100%{transform:translateY(0) scale(1)}}
-.pet-pick{display:flex;align-items:center;gap:12px}
-.pet-rim{stroke:transparent;stroke-width:2.5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pet-rim{stroke:rgba(255,255,255,.55)}}
-:root[data-theme="dark"] .pet-rim{stroke:rgba(255,255,255,.55)}.pet-pick svg{width:44px;height:44px;flex:none}
-:root.xmas .pet::after{content:'';position:absolute;width:34px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Cpath d='M6 29C8 15 20 4 33 6c4 1 7 4 7 9-4 0-7 4-6 8l2 6z' fill='%23d62828'/%3E%3Cpath d='M20 10c5-3 10-4 13-4' stroke='%23ff6b6b' stroke-width='2' stroke-linecap='round' fill='none' opacity='.6'/%3E%3Crect x='3' y='26' width='37' height='10' rx='5' fill='%23fff' stroke='%23d9dee2'/%3E%3Ccircle cx='40' cy='15' r='5.5' fill='%23fff' stroke='%23d9dee2'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-14deg);pointer-events:none}
-:root.xmas .pet.panda::after{left:24px;top:3px}
-:root.xmas .pet.gljiva::after{left:25px;top:-6px}
-@media (prefers-reduced-motion:reduce){.pet svg,.pet.poke svg{animation:none}}
+/* ---------- Joško i Malcolm ---------- */
+.pet-panel{display:flex;align-items:center;gap:6px;min-height:168px;padding:16px 8px 12px 16px;overflow:visible}
+.pp-left{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pp-title{font-weight:700;font-size:16px;cursor:pointer}
+.bubble{--bb:#fff;position:relative;align-self:flex-start;max-width:100%;background:var(--bb);color:#16211f;border-radius:16px;padding:10px 13px;font-size:15px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.12);overflow-wrap:anywhere}
+.bubble::after{content:'';position:absolute;right:-9px;top:50%;margin-top:-7px;border-style:solid;border-width:7px 0 7px 10px;border-color:transparent transparent transparent var(--bb)}
+.pet-panel:not(.xmas-card) .bubble{--bb:var(--acc2);color:var(--text);box-shadow:none}
+.bubble.pop{animation:bubPop .35s ease}
+@keyframes bubPop{0%{transform:scale(.85);opacity:.3}100%{transform:scale(1);opacity:1}}
+.pet-name{font-weight:700}
+.pp-mood{font-size:13px;color:var(--muted);line-height:1.35}
+.xmas-card .pp-mood{color:rgba(255,255,255,.85)}
+.pp-pets{position:relative;flex:none;width:150px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 95%;animation:petBob 3.2s ease-in-out infinite}
+.pp-pets img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.pp-pets.mood-happy{animation-duration:2.2s}
+.pp-pets.mood-sad{animation-duration:5.5s}.pp-pets.mood-sad img{filter:grayscale(.55) brightness(.95)}
+.pp-pets.poke{animation:petJump .55s ease}
+@keyframes petBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1.2deg)}}
+@keyframes petJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.05,.96)}70%{transform:translateY(0) scale(.97,1.04)}100%{transform:translateY(0) scale(1)}}
+.pp-star{position:absolute;height:auto;animation:twinkle 1.8s ease-in-out infinite}
+.pp-heart{position:absolute;bottom:40%;color:#f472b6;font-size:16px;opacity:0;animation:heartUp 3.2s ease-in infinite}
+@keyframes heartUp{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-70px) scale(1.1);opacity:0}}
+.pp-cloud{position:absolute;left:55%;top:-20px;width:44px}
+.pet-panel:not(.xmas-card){margin-top:14px}
+.pp-tear{position:absolute;width:6px;height:9px;background:#60a5fa;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:tear 2.4s ease-in infinite}
+@keyframes tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.pp-hat{display:none;position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Cpath d='M6 29C8 15 20 4 33 6c4 1 7 4 7 9-4 0-7 4-6 8l2 6z' fill='%23d62828'/%3E%3Cpath d='M20 10c5-3 10-4 13-4' stroke='%23ff6b6b' stroke-width='2' stroke-linecap='round' fill='none' opacity='.6'/%3E%3Crect x='3' y='26' width='37' height='10' rx='5' fill='%23fff' stroke='%23d9dee2'/%3E%3Ccircle cx='40' cy='15' r='5.5' fill='%23fff' stroke='%23d9dee2'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+:root.xmas .pp-hat{display:block}
+.pp-hat-m{left:22%;top:-16%;width:30%;height:26%;transform:rotate(-10deg)}
+.pp-hat-p{left:66%;top:12%;width:22%;height:19%;transform:rotate(16deg)}
+@media (prefers-reduced-motion:reduce){.pp-pets,.pp-pets.poke,.pp-star,.pp-heart,.pp-tear,.bubble.pop{animation:none}.pp-heart{display:none}}
 
 /* ---------- Pitaj Claudea ---------- */
 .chat{display:flex;flex-direction:column;gap:10px;padding-bottom:92px}
@@ -274,7 +285,6 @@ const EN = {
 "🎨 Tema": "🎨 Theme",
 "automatski": "automatic",
 "uključen": "on",
-"isključen": "off",
 "🎄 Božićni ugođaj": "🎄 Christmas mode",
 "Snijeg koji pada, lampice ispod naslova i Djedova kapa na gumbu ＋.": "Falling snow, string lights under the title and a Santa hat on the ＋ button.",
 "🎄 Uključen": "🎄 On",
@@ -862,23 +872,11 @@ const EN = {
 "Još nema unosa ovaj mjesec.": "No entries this month yet.",
 "Taman – prihodi i troškovi su podjednaki.": "Just about even – income and expenses are similar.",
 "Ovaj mjesec trošiš više nego zarađuješ.": "This month you're spending more than you earn.",
-"Bravo! 🎉": "Well done! 🎉",
-"Tako treba! 💪": "That's the way! 💪",
-"Štednja je super 🐷": "Saving is great 🐷",
-"Nastavi ovako! ✨": "Keep it up! ✨",
-"Pazi na troškove 👀": "Watch your spending 👀",
-"Još malo pa plus!": "Almost in the plus!",
-"Ni plus ni minus 🙂": "Neither plus nor minus 🙂",
-"Ajmo malo smanjiti troškove 🥺": "Let's cut back a little 🥺",
-"Bit će bolje idući mjesec 🌱": "Next month will be better 🌱",
-"Treba mi zagrljaj… i manje troškova": "I need a hug… and fewer expenses",
-"Panda": "Panda",
-"Gljiva": "Mushroom",
-"Bez ljubimca": "No pet",
-"🐼 Financijski ljubimac": "🐼 Money pet",
-"Sjedi na kartici „Saldo mjeseca”: sretan je kad zarađuješ više nego trošiš, neutralan kad je otprilike jednako, a tužan kad si u minusu. Dodirni ga!": "It sits on the “Monthly balance” card: happy when you earn more than you spend, neutral when it's about even, and sad when you're in the minus. Give it a tap!",
-"panda": "panda",
-"gljiva": "mushroom"
+"Panda Joško i gljiva Malcolm sjede na vrhu Pregleda i pričaju. Sretni su kad zarađuješ više nego trošiš, mirni kad je otprilike jednako, a tužni kad si u minusu. Dodirni ih!": "Joško the panda and Malcolm the mushroom sit at the top of the Overview and chat. They're happy when you earn more than you spend, calm when it's about even, and sad when you're in the minus. Give them a tap!",
+"✅ Uključeni": "✅ On",
+"🚫 Isključeni": "🚫 Off",
+"uključeni": "on",
+"isključeni": "off"
 };
 </script>
 <script>
@@ -1026,6 +1024,10 @@ function chooseXmas(){
 function setXmas(m){ xmasMode = m; try { localStorage.setItem('xmas', m); } catch (e) {} applyXmas(); closeSheet(); render(); }
 function xmasCard(){
   if (!xmasOn()) return '';
+  const { ic, t, s, go: go_ } = xmasInfo();
+  return `<div class="card xmas-card${go_ ? ' click' : ''}"${go_ ? ` onclick="${go_}"` : ''}><span class="xc-ic">${ic}</span><div><b>${t}</b><span>${s}</span></div></div>`;
+}
+function xmasInfo(){
   const now = new Date(); now.setHours(0, 0, 0, 0);
   const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
   const days = x => Math.round((x - now) / 864e5), dn = n => LANG === 'en' ? (n === 1 ? 'day' : 'days') : n % 10 === 1 && n % 100 !== 11 ? 'dan' : 'dana';
@@ -1036,7 +1038,7 @@ function xmasCard(){
   else if (m === 11 && d > 26) { ic = '✨'; const n = days(new Date(y + 1, 0, 1)); t = `${_t("Još")} ${n} ${dn(n)} ${_t("do Nove godine")}`; s = _t("U Statistici pogledaj kako ti je prošla godina. 📈"); go_ = "go('stat')"; }
   else if (m === 0 && d <= 6) { ic = '✨'; t = _t("Sretna nova godina!"); s = _t("Neka bude puna uštede. 🐷"); go_ = ''; }
   else { let x = new Date(y, 11, 25); if (x < now) x = new Date(y + 1, 11, 25); const n = days(x); t = `${_t("Još")} ${n} ${dn(n)} ${_t("do Božića")}`; }
-  return `<div class="card xmas-card${go_ ? ' click' : ''}"${go_ ? ` onclick="${go_}"` : ''}><span class="xc-ic">${ic}</span><div><b>${t}</b><span>${s}</span></div></div>`;
+  return { ic, t, s, go: go_ };
 }
 // =====================================================================
 //  OVDJE ZALIJEPI PODATKE IZ SVOG SUPABASE PROJEKTA "Financije"
@@ -1046,7 +1048,7 @@ const SUPABASE_URL = 'https://qkeepkdoqjibuuudlchk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_CI5Ou8vMT-Rk87g45lWg_g_wXAIR9Jb';
 // =====================================================================
 
-const VERSION = 'v18.2';
+const VERSION = 'v19';
 const MONTHS = [_t("Siječanj"),_t("Veljača"),_t("Ožujak"),_t("Travanj"),_t("Svibanj"),_t("Lipanj"),_t("Srpanj"),_t("Kolovoz"),_t("Rujan"),_t("Listopad"),_t("Studeni"),_t("Prosinac")];
 const DAYS = [_t("Nedjelja"),_t("Ponedjeljak"),_t("Utorak"),_t("Srijeda"),_t("Četvrtak"),_t("Petak"),_t("Subota")];
 const eur = new Intl.NumberFormat(LANG === 'en' ? 'en-IE' : 'hr-HR', {style:'currency', currency:'EUR'});
@@ -2842,97 +2844,75 @@ async function changeMonth(d){
   await loadMonth(); render();
 }
 // =====================================================================
-//  FINANCIJSKI LJUBIMAC – panda ili gljiva na kartici "Saldo mjeseca":
-//  sretna kad je prihod veći od troška, neutralna kad su podjednaki, tužna kad si u minusu
+//  JOŠKO I MALCOLM – panda i gljiva na vrhu Pregleda (uključuju se u Postavkama)
+//  Lijevo oblačić s njihovim rečenicama, desno njih dvojica. Raspoloženje prati saldo mjeseca:
+//  sretni kad je prihod veći od troška, mirni kad su podjednaki, tužni kad si u minusu.
 // =====================================================================
-const PET_NAME = { panda: 'Joško', gljiva: 'Malcolm' };
-const PET_CATCH = { panda: 'Di si biu?', gljiva: 'De biu?' };   // njihove poštapalice
-let petKindSel = 'panda';
-try { petKindSel = localStorage.getItem('pet') || 'panda'; } catch (e) {}
+const PETS_IMG = 'data:image/webp;base64,UklGRq5TAABXRUJQVlA4WAoAAAAQAAAAZwEAVQEAQUxQSOsVAAAB90cmbdPWv/XtjojE3byQcNhIbtzc8S5/0n/BFimKSAER/Z8A1JliIsvHpBp9RNqz+9RA2m5SD223qIs96uMweu91JrZ0hBEbMazYRdLkKk7lwPszyCLtMVe/RkV9AEZJ8JwAYI8CODUiiwnfBYD4O0I+QYXvBBdiBEYxkphxf47iP/usMIQcFgs8R0Rmj/gitd0WSaBs12Ih8pOpBtbhyw/ZTztA9k0k4LHSfW+TVwA2SUmHiiSRMhg0khRm179s+hQ2CIiICeC/KlHnxqwpsHXTlK/k4BUPXD3g3X+P1ZCAWJltAdZMI10lbyvsmpGymwUpi3MBSb8MW5tGv4wySlJT+E3TucJokW1ld4NZjqusCjieUhFB2eC2uIIoZRm98f+/OI39f4/nTCYJMWJI0OAEqEILtNuu9HRduns+7u7u7u7u7nbJ3d39c/y0x9e3XrY0eV0gBJlJ5n0xIibAE/7/hyP7/3d/pnVs22d53sbSq7N8+72zbdu2/X4fW4P3WFfbHbQyzSTNuIOqeizS756eSiapZURMAN1edC4CZnVg7NF2oABIYB14xVQnbrqyA2wbBTPaYUDSpzQkm5wmfaTS2s3KE6sWykwUneUCJbY1QAGLwHaomDv6QKE1OiOKFTyfjj0XKyer5WjGCSeqqdVKMQ0YoKBEAkgUa8ON/OJYfZIOrTNjh4VydW3NWTo1trBaBgw5EEngVdITF1bmy9XAB6wDdYZ2YGybS01Hx2Jza2WQ5DQkgNz6l54uD84lAAzEIdR2BuSS8fHwySQgOQthqFo7ubG5kARsh+FrgQFkR051h1NZMBQ8CINg9A2PztT7wQDtqEOBgbdyenzP0JwwUKAgDG/haOPMagkMRLiFAanRfX3xRTAUFEhAevrRS8sFHwMRhcKgNN99sH+uiAUDEmh8fWPjWAYMEZ3CUHqqb8+pNCj2SZBc+5LzpyvCQESrMGB+/54hgeKdILXwJf+xlQRDRLEwtDry6VOA4psgufr1f3u11TJEdMvg6h9/2jSgeCZIrDz91KkChoh2YWR7n9gflyl+yYyhjceXAwwR/cLI9jy5X6C4hYbWLs4EGKI7CiPbc2kGi1Uysuc/9mQRQ3RPYZw5NduPKTYJxk6ujmOI7irIbD4+lQDFIkH5yOoQhujGqq0/NASKPxL+xk8uJ0F0ZRnBwpn1HCjmCAY+7V/uYXRvGYW1b1kUijdkVtamPFAXA8TQ+rkqKM5kTpwrYaLLG6SOnR7D4oqMgUZF9IZGsb44gCmWEAyWCph6A4F37L6KiKFGdmrWp4eUkZ+dSsQOSZMnBoV6iJ2pkYVC3DArLA9g9JgyhqdqoPggcoOBT29anAyw+ICN1UG9CWQbpfiQ8X2MHlX4y0OteGCUG2l6WYOpMUy9n9+XKdDrVsf7hfV2QlOTRu/rDY7kUE8HKgSo5xHeSO4WPbzYafTCxvV0oXcTEj30cMl6Ni6fDnqpnv6KGj22n8N6MdF8p5eqqPcymvGsfw31WsWcmjBj602vYb2UKK3maMbFzWwN653EeZUszbkozQ/46pnYqlxAs24Ewfua6pHMSjma+Xz3GmqOXNdo7rcqRlOsmVWafzVB4sJ0uflz5rKoyTGmNrqs+WM+c541O5WxFGoBOM8pNTWikCjTEpqXyDQ12NIcLaJsLtzMKJFW67Aca29iCpNbphYB6Oiqot7E0skqLWV+qDcRlekkraU3sYh6EJhapLWUud9ZpBd1U5UWA3jhS7JSz7G8ZtZ6tP7rJD2GrPC/JdR6NG/96Dg9pjc3I1pQGcsprIkQ0T0lUwsCTB2smHoH8+bitKru0DTNo7zpTVpVWaZvw3oFMT9YRS0KcHrYUa+gvnWjhfV6YvSGYmqIVla2EU/3BFLqK/OohQFic6gH4N6dERFrxcYZesLCfJm4ax88Y+p20rVaw487sgc/ImXqcjRv5j2LO9B3aZmub2NDKP7Y8lMpU3e7PTDnEYeTH3yWri7736spFINE49GUqZu9fiMjYrHpwRW6uIhEaJHFkUd9U7cSy30FU2uEJe+boGuLPZO00KefTZu61j+KplZJVrq/SJcW04doqRdmupRIfWXB1ErV5rvW6r/RSsuyJ7OmbkTw1VumFgq8U3W6sRg5lyRmzx7vSngPnMBilSidyZm6jmzgqYoRr00zebrxygnidy7bfWT5pyZQ7Fo8J+s2sPgG34jZonwyhbqM+ffVid/GcJ4uK2afyZhiFwxXA6+7wPoxYvnIhQ+dQvtkgCJHVrlQMMWx7CMbZdk+1ZoihyNnRQwXxYfqiSSdW42Ay67UWtYiRvQ/N45iGCT7zj69UPc62t7QOz9oo0/0YRFTWw+MeG79T86O1Tqxqy6nslIEPvcDmNqY8iNmaYLYbnPH7o55LbURr/j4nRQmIv3xtft/fx02fnEuSkR6cwDFNBFs+KnUlrWB1//5VqB4emb/wg/vFaQL8iR1YuGaPe0Z8b1eupa6mihOVkDele98fScYbMzcfRnQovnytqyTkE9OEt9luR9MjhWfWJmrGmCpog8Gor145Evx9uJCIwm8Hosn3Toy78RgjIPKv2Kxj31O7NVQOyv94uirG0fHfODeSvinx1C9iOpm2hTjlNrMzlRtN7XreLV4k8+uW1/+JXW8eBTnabvknvhbXxmQwmD+xljME+hghLFrfnR1anllaA6kvUkdSPsh0rMpU6zzu5z8VP+zFVBHSmUMPM+AjN0x9rc8jkMVBvDeX3w0TaeqnF7JzdVHuQ3kG3p/dX8mZ10KILBW6y1fUffaidInXWhcKD4xdWNsLGUER44/fzG5L41Bx7LTjLHaDROgkKKvOHf12g9enZlZn0kAyt1Ovnvb34usbymHnAsy/v6bXtnhuYU/PPux6Zd+P3NumF23n/+D233NPUC5IcPBmt70I9fAqFSuvzBfQU0frJ3e+V2f/e837+5pZQ43KwtWpkI4xcnUhWYCQ+z60jv9m9t37nUkCx6YdDTgjV1804WdmyMrIPY6sH764kjO7wQyI57J0Rjp/ve+Ym2W3c2fOp9/rdnRyAIOt/WpH190oGzaFSPt55IdZfpdDjf+6cURjN326/0dtVpOBzCx3yZ0qZPRftdzoMb3n0RtjLmqw8o/aZMeuybkrMTax37zXrGNKMwmTI4K1Fvzsm0gOymctaz8SZby2rnu7zlluPHP+vigz3di3vps1nNiLJxPbruxgWEb8ByYmT9dqbkwsKHbb226MMm2tnDhr7zkeThw8abv+/d7Lgz+tFFPt8vPKtD687mz8ztEbtYxBVkL6/Udwfcfj7G7WYBl/GAWtTE2S8GVKH4GYtfheGAlmN/sZGYssDIYHRG75+c9C6TElt74lrXSLjJnNodcFPO/id9ZLaV2AfVMEUh39N3/yKYT0OnMSdcck2pCG8fn5kvqQFbct4y5JVDe67yy01zR+fgEjjkfPzHDZZeZONNktyN35PQNlKeHV6/oaDfOVOacimPOSIf/upis3t5eEWcu8t87g1yRzn1K8d7V//DYV/HUB3nmiiyYvnn56lX2q/rBoyZHBOUlT9onxOZZXLEsu5Q29i+7NmyOCFgaZv9Fba0PuaLJ+gGAlmZxxkOLB0J6LO+IRPpo3rR/suRwzg1hWqtzAEChkbVACGZOHhDDOSwIkhU28+hA4G4lCAKtTh6QcSNVCYSYf8jnoLMrbgAk8it5dDCiUtwABTx3//aHf8Xn4AvRLIY5He9fv/YvOXjhP/nH11uY3I0lZgPZ2UN4M5/970d8TK4GZuuGT4ML9z15wsOQoxmel08EibUPenzew5CDEf2LvswXICNz8tLjcz4Yci2YRnP4V0bm5MX1lRHAQE4FFoZ8hDCC4eOXzvWXEoABcicpz08gDCrzgyfWp2o5sdM6kNsw/C4wCAYnFo7UJyZKCToUzllgQDpbm1nJUp+2Us0Dtt0TIMAAz6O/xOCsj+59/8uYuxChOtkpwOj0lz6Awwwp2xGettpNNj3gMLbGK4tdWKg6lI2XnIUs+6++i4hIWXY+iRwF2EqOxjGxKMNdtnnmRQQszeMwRcOUeSeHkbtYahxQbASGu1y2BjK8gLs0d/b8BjI37i5kGzHMaxDmLZbdBcRKNEoxeCowOQrPyoc7GwbUV3CYI/OY1yjUGHIW7/2dP//EABGNssoj/SYnYbXLHzOVIULrDRyl/+jMZSLUvNMTbkI282xOXnSIxFjOTeBfXDUjSoeO+yYnMbGeJlqXV3CPwkjMD5giRBasDzsIQF5AxA5vJEyu4fU3vby+ZTTa5WVcoyXf/clf8EKGBmuJ9SHXIBIv/vrvrdFgxchGYHILmCFZ45mYwymK2+9rBZip0aAjg44he+loUBaRK4qbOZNLoPATf9RQJM2ewDWe/eufG0aRAwtjzkHkVmm4aqWP5pBjAGxlvdHA2LpvOMjUvClqji7gIr3C0gSKErXSJ6rIOYjMz977ngTROjDiGe7Byg/87GA9Yuo4ScN1Lx7KRsv8DScBWKmYjhBZfjVrchIe60+g6ICxVeEoTT9dQhEyPYqrlL37yQgxLVedBdz5gaHRVESI4nLS5Coqv/x4fSYdEZAfx13qB9KZNJFZH3MX4v8uoOioVd0F1vz2walENMgSC1nkLKSHTk4MRAOkJwPDYR7/pJXRqBiewWn6Fx5ZCCKiUnMb+M1SH4qEharbsGzt3XdlEWAM5t0Gmh0aLRB+kRnxkMsQpY/5jFkUOigseobb1OanPBag8Pk+zlOhsV+0ImB81IHgPHMHhW5w0H2AJZpbYTMNplwIjGyjUInkch65D9n4OChMoBSGCw2Wq9uEvIUjzS5XTKFKpByJqPA8ClNt0ZHQ/P2v/tNtwpwrOxLTld+4bKEycyRorO6jMDlTESzl7rgwRKa8hRwYaLz/JnJgIlG+2nRhoPLWi7hwo700jRwY0BV3ZNY15sZs8Y/fdmJi4Zv/FKE1C06wyyorKDT59eDEaLsiE6JENDgBu8JLElrHCVBkyRODKCxe1rPABJjbCIusMpZFAcrkZ4vQ5l2CU5H5tgQKS3ozQAG+PUSzC0GKXf4oEdrcooIT0z8NIiSFQGSirikogfqiUinCacpVCUxlmx994IYrcl4mGwKIrAQn4P33+KvvVKj31ygEp+eCFLJcAqy/D086dMlooAJCOL/KcehFcbxocifCQBZ7bvXc2CHDFFsneC296W//7mvz6FBBLBLA0Gq13nHxkIlEt2PmXJr3mltfU+BwW7UniXs1M+/6G3wGE+EABmN+ZNF3iW5H7gXCwyWfyao9Scy5iM3lkM+A8TAOVumVivlMJA7cljkWWXqwZPIZ5hy9gnsd6aMeY3/Zciwy5+AM8p+4XvEcC7PjN3dRDy8HReRSoOOdb+nAfIfu3qh4uNXb33S7Sx2Kl5Ml5FJEMVpG/kN3X00Jt+llqjuCdNQz6vJ9rxbkNsqjabQT5/Ao9ZlIv+IFyGV4RZcdepb4T8JUF372pSuBcJfCNtZ3wuI/BqjX7VdTa0MOA2xufidTn5AjvGJ0NW1yF5Rz/6+0/2CaUGu5gcNsy405JgPcyPzlKEyy7EoeOQsns+lRq9Ddtw6FC0hX85irSERAAjNNh7sIfW3eNzmKrUyo00LCWdw32EYEjk7LHIW1xQ/ObSTj47OX0ggtPZFCbiKROfied70vRAeYGoBhRhCp1vY3BAC1YSRcdvM9TyBJuayIVgsarPWX04jItfyCi4KF/I0fzUURxZlCG4Gic/AXnkZErwyvWAgQhDu4Xomk2lS0Cmr+VHYbAWyMIiK7uLqMNX9eJNUYIo1MBE/+/tUWau6aV960hYVOdv4TkxGG0OQXvRNr5kzP/+wLA4TdIPHcOiLaM5f6M5iaKQEy1Abe89svZcMmxMQDGYs4QW/3IpjOIXJVNwKM9qZ2//fKqFC4Wq9sZVaHiH6xOnAiDqZzRqVvqU5kAMq+ev3q/4yfK2Mg8XJiVkaYZbd/+9Uji3TH6tAT++LCpHNDx3x3nRjF3GJk5vQ7mq33lx/44E1BS7evZAqEXN7vVtf6TN1ARrbnyX2nwdA5QKELj0yhesi9cDg1tZYvMjnn8WruUrl8psitt09MhUu28X+/NValaxrZnif3DhcxE4o6rh18ykV+M9L//OMSnH9emnQa3b2d8kvPvfHInWY+FSrhPPDDP7iNdQ0kyM1eOL9WAwxFWuttj6z/c6vZOkxuqcsb+kMOSZ5Hh+/5oflj+beuefVkdNzbfuUFRDcVhje0ef6Bes4DA0WUaG7/2UOf8nKreZh6p+574W8eYleBIWi+6de8lq96gmvv3jLRbYVBZnnhxPp8FTBA0SLAoLX15mcHf+Hu4ZElH7pr+gEQ+yiMUItLr+kC6zqAMOgbP765MjWWBAxQNAgwwE3N/sTnPVTNr/9xCx0SnIdHqkcx9tVQiDzHsEvO55wtMOirzG40GmOVAMDaKDSqMQAnvb7U3R3OA/3Jp/6XwymcZ/YzfVlXZXcI1cAp8q44pwsMvPzI7NLK6EQ5l2hjbXSotI3VkM2djk7NTa8vVwAB6SevHwrB0w+A4bHb41tmdSFL/uOXyWiFc77AAPUX6sPLowuDgxnPb4PtQXuyzmwbp5Jajy1PJGZXcgCGaH/HOwxw7MsYKrHrtTtN1YNwHh38/FKR5lBgAIn0cKXRXzyarkx4qX72aHtSZ6V8YbaUjOSiqWShCmCAaC+pNoEdkKy69ycnTZzNu/fevVgPWO9j9Hg0kQKMnYmiV53UwHJqdEYQ1DIGKLmnirBiohpaj5aNVELiEtoKEDuXLr20iOmsYOV1TxzsnVeaa3WRGfeNnlNtjLaBigMellos70g0RlodhZYjDrYZKVsh6RjGttph7KPY6ujEQPtnAuOALcOKz2RANWtGz6o2xh7zaTov5di51YiD7Io/PQumfRHkS8bZzwy+NOGa/FQ7+rFjqHdpr70Ye7WdSTVn1cge6M/PpzHtSRiLkTQ+bPZvLxXxsxu7hP/8z/WM0WNrT9qZLw03fOljRsFAuwmDwrFht10+QLeGZ30ki/z5/uf/7Le3iN2CUumhpy8Me4C1M2Bh8NCelBfCj69n5g445hfZxtdPveZ9r7eI4zJjaO3hc/VUWu1UiB070rvqeR6+1ERHf1HyCZV/fHmzEymWgTBys4384qjt0ML4aLgEhk/NqyYShj/lPPLtScCI7YaAdJq2pRIYwre6lzhdPSTBRBoR8w0wdjUQfk5ft6GMHYryUgIs5tVqN+H3rWZ+vA+dLZk33vBxvpNTHLCwyb65otyP3yfQ7slg7Ff/ljDcrxlguyXMi+99pOd5HLGly5h0RsJg/ckH+/JIjkjp0VkXQzsEqMbQTPfBF1YxGY7Yr7D6yOmlAjsNRG0heupCESTcsZe/k/SH37A8NlfLyAeq5BOxYwfjgHDMMpQqjy2X80dydnmGZHhpRUi4Z2HsTJQSdjNPreGqtcMArEYE29qhmoYIAFZQOCCcPQAAkPQAnQEqaAFWAT5hKpJGJCKhpKhzS7CQDAljbr3Alcg0GZKSnJ2YpSvg85937476J1GncL/K+7j5lekb9Oewb+qX/D/tfXg8xP7Wer76Yv7j6gH9m/znWsegt5cX7gfCX+6X7o/At/Kv8h/++sA4bP/J+kb43/Df6nxN/H/sf89/dP3Q/w/Re7N81v5d+K/33+J9LO/n8z/k/+x6gv5J/R/9f/eP3N/t/x2wh+tf3//F9Q72e+0/8H/FflJ8W32Pm59oP+x7gX61f8vyxfCE9H9gH+jf3H/rf438vvpu/tv/j/tf9j+5XuJ/Qf83/8P9T8Bv82/tH/M/xPtp///3N/vP7Kf6+f+A7m84PheCgBrdnv/DFQD7rHLiyX3kBD7Anw/p47mJG0lOVqERzQ+jxGJbUktqSW06LQoH96my+vdv8Emsh9hTUgvcAkXb73gULdUvgi2uZpeM6TP9/EaCGTSbCpNhTLCcpQd5omQBbC5YlJm9vBpU65i5uUu38xIk1Far/d81VbwQlAOhg4dmGi2HKKg4vkfW9Li7pbtMjyTYVJqHV/ku6iseDYHfMln4XQ28ZK97jecCYssmYwH9myqPpkyEXiEBNMXYxpYEXwTpsVuEKGpJbTKU4JlGS0PLOkgC1SqQzh0km50XoFKq4BIpkHdtyCv4d4cwVGIFrFkFofKm0dkbisdG/TMXdrV4pvApEqKsUbj+rH936dRUZ/XzFkT4SVe/ngvJ2cCYDx455R7+aal0Rf0ta6e58h6ujBLHst2SCKYKk2CDE3+2Gce0aP/Tg0HqLAzu1pzM5EQ/kMSn/AJtsIluJAoW0dW+Cxen+dQiyzc3W1NKQULWXXtyVwYkvL/19xHQowe2JQfVDdU5MULPaujjQ7AuWzmcZojDxBNW1zK9gYeJsp/RyqRaO4N8hGsaZQQzHteEDGz/gaNBFkWjhIiNenPsH+nrUNT/01Yg9XAf5k82BBUyMwP8333aIqW18VFLhsbyPtbmn6Ow7D5T0FRIssT/zWmiweugEqAIJNBCt7/5zIV8qnJ83K7JwpNEmx6X549/EnIfs7xIxGN9GV/Q2xkIkEh6WqeFgi8tlZQmaCf40femFEvhAVgfYbWMki0fwTiaEbrnOJ5ZPBtC33dPt9GFutqm05SRhgVwlELNmkzO7/jmC+do5zP9P1v/8Gust4zq2c9RMVe/zWjnY7nK2oKYqwHKe5vXaPvf3iDortslbAuHTY0iSY7O3KiIPpkRw2tcf2YrZIp/N9Lg8ChyVX6qbHyAFo296ZElsNK+eEQkP9nO8QtmPe5KZpveAbC+4qvt5rKd09ppLcc0jB5ubFJoqeXvxiOynsh11RroxVDRToXW0ej+yNrfd3CS1gLYjRQRtfO27iSiTRKkODO8s+OyfBnLA93Z3EacNbL2afWFUtFyViNal1/rqu3Vb6Safpi4xfBjodsxfP2u2YSo49hIKdslfaWD3txDThxRbj2kxDMnGM95RqNr60S/uTWgSIP4eg/G0ONT3pc9iJ9Mn28p0qFwKKzX7e5LzNrJCekaJPLIlWe496I2FHUHMennRa2uZ/4LG1F/9SMMk0FX67dq5Ez5+RD7f/T8XPMtWOC9gr2b0pX5xZgaHxcFYTIL9pm/PmljwT9fmeh7U6vSrEXA4cuwvdItS5BPbcxm2zkwA/H94QaBCkXetVOwzz9XxFd7VvZksXemxDbyHaOQ0btmYPBeh+D3KObiYP4VN9jljXbV1cMFTLYt4gA8zvQCBz/abIz8fznu1c34YUUcAA7haiWqp2uZyPlXanGOH1F6J6M5MProeRWdWQQ5OxBx6ydn6gFV00WkL/Nzywy+/LAn/cIKNzbr1VIvaAnP0udWLUBN31hDjQLRIKLX71LS38wnq7QRu/U8Ru2EX3E54HOrAT/aKYaa7V1u/XMxx5X4ZUnUXJH7tFH93TliezCSqrMJdUsAVAAwzU1/zXpsnmzfXgAywcwsZAxG1Dh/qpR5L7MT3DVsj0TNemcHj2FX0A6MGyYSLL5+dtuQtHdwyPcEv3wGnGyy2hm8b4xwlT1m6fi6ofQPbwT/JxzQ/x94N+647ZyXLB1hMJZgDVcsvzaos4KC1QFEBO9ieTzykG8Mq4gO0BceP5NaQyiShj1KinlC0UYxCMKqVI8dw8X4it9H86cBmqasJf7FX86IlOgMihgFLRKvybyUpdJmXuNXYhJdV8OAlqwlFtZM2yYKeOEZw7lFzV+a1IhJ7ulB1r6lGKpQKbOW54pslbqa+FXdEqrTQ+BjoMrnfXTASAiiFQI/wq98VVju+3Ggd8oyAYtV+yPBxtBMFjZbR2H1Y0rn1P1B5fbyYmA2q7fz6p1KOjpW7wvzgWC/LGdYfMtj4cOpc7u+Zqpe3eYmKLay4mM6jMwv09XilxRzVNi5kZB8/FsE4KVJFG1L0GhlYLBQd7uh43PuMDrmvo5AYD1hjwwPh0//e6fe6oa0ZnPRmAwmgJTjZyZ1/b3MqjeGNMZHp2Y8Ot/tmjF3ix03atLbDV0w1M8vHHEIrITvbfu//gG17stwpk/j9Z85USPo/Ox6KszXRbVOEfNR4TF4akltSS2pPoG8VFcl8yCiv0FUagftmpCgAP7fBoAjLoZDavgS4YNiq0yTcF1+ybCeNxThNqSG+ycVwPOntMnnSb0ipugBnWOs46KJPGYbHhQzh1XsvVolIMPTrELCEcUMZiH/H0b17CPt3KGp/udSYK4HuBDIJVbp/hLot0wg5UsLpoxpUe9SRhEb4Fb52onO91LmxdW8DS8srkWv312jQZSLq638RyLVSCnnCrNWaEz8wOTGsfhFhKQM5Vm6/ML87DrSh5K8uo2P9ncOkS65PG+sBAYn+1V92PYf7uXMDmTx6oY7wRYuxfVyaXbLFtDj+xp8uzMBZDPvyC0StYLryIa6RvcaHAH4ZYW23J1mnvqjUzBMONqqb6ejYWvVaZLrrog2YBWOZoE9w7ZYGCF8jrycRxSZMT/EVcmtNlrp+5ZsEtMdcVV0RW818ESOhNofLUwL/yrJ7HXCwvR1Y3yNDw84VXjBcgbxMautVJYpPDGXYtrW1fRYBSTDwc/DRLmJo8fg2DLYLrFL4RUJAAbUYOyxIVMSKNZ+uBBivFwrYbtAGGAFep58SPiv34+XJ9nRjn7h0O7TEPoWG6ESG1ZUZnUDLMX6mf7M9051u/MDCPwjj996A8TEAiKavemT4VOXE+zrsenV9xQAAAAA/dMHl0p6wtGqTdYoYzhfEi4pEWKyTEhL3twZiRUt2JtRLFjwiVMdEQ+Mv87+xer2tBLz0xQJQuL4pl5KLoPjs3HmwopuzJS+lu8PqbFbrWTS9ItXc6nHbCsuEEBUrOIeRVqWVDhfecnmcJKYQGETc+6/GCADVqo7Pc5cLa6g8Gm9ZbVIXAvQL4oRm7SvGWG5H4CLMN5If7JGnypR7fzUqfKWBXKIQEgMzKkxQIKZcgHNqsdPDnxGt4h3zgj56xrV/IGHKD+RGHZ8J4onKNP+3zrLmDIZqh4kq7l/zRR6EpxSXyPUusyoPRdWgV/H7vJBWr5Rla8bpDSwY4h7FLeh3wv3sCWnKBNovIgTAiQj67TV5CMDt9bbGtnw6tevnfANv2wudchoYaNMmon0tm34yJd2pKlFkw7t+mj+QtYDIY8C+J9pu8vNnDfYW0UNTBTYKvIFPxem+4e4Oge7kdq4odMDZDNly0nBn9+db+tacjkhL9Eo7WO6odPhXwBaXFrfvc87p4KwasFGiqkJ1U//0l06efzAy7jk5cXQ5d6IvhGtJn0PekRtHhVfp45xgAAAAlU/PzDIHGKcZtE7+Gf+BtktTSqgYHZPVcv7v5YlOYPHQASAYfsXm/uJHxvy7uYYQ+ZPhOF7xqUnNaAmSz8a2j0bC9BeGD/JF7BJst4Jd8ZM/ovriGuqLkSp7V/TcOUAoPLgQGnmnW52gehqBBwR1UTFinuunB1Nq4kmoT9DDAQWQQtCBBxIQR7ux6FA8TQ7wRN3ujgpWdF0o6fIaZes04Gi3Y4VKsgOYoF80sIRQFHO49ztpNC9inPiT2nl7IJABTo0/5/u95315pg48YZRzcJ40ETpm4b6lWlgydcekjt2nXCit9HAgjIzmVWnN5PjJgQZGC8Y7r99M9EVxP+Db3mVJf+gkFLOiMrCCTkrYDt9kkCsfBRRkvjYSnRrClXZPPxWB/3IOEUh3gO6KYggMVVNz4WXgEHNrpO7979ValljhrnGidUOV30nZ7C8210e4vU0FIVSDXdQePgVSRbccD91c9wM7AitlTAb9yUpWBiY9SLR78toM0w0Ilep1babSoJk8PPVhnNRruzkNIoljFM4UfU5ylkxSOUKez3uhwP/di/dC66hNWi91LD9mlTveuyX7m3zHLtobEvqtA4mHp7MxfRSVdr+izFM2xB2SKe5HP3ApQAAAwVXb4vgS93eAtZQruh6+T5n3CSnebZomovXlh5bq0OBGCslGNFmMWC6HzfoYwL88yfgaX0WruudeIjLwdLylQcoWjS6skQAJgsXI5utdyZE8Gz0zCNziWSahIIRk0DixA628fQV+bSqNWmJUSO2CWcdp1SF2QKlA34XwLcz4rJ1C8LAP7Xn9CD7oM69zgvKPg/RSMNW28+9fUKhN3Ril2Tt4LinHgmzUrjbY7PsrJQ71PS+b5Ju6hrkBATbg0jhLvexmFkJvMzm2YJfBFY/w83FTTziKGBbRli8EZwmePOfzAdjx3hX2YoIMaX3Daq00c/qUCV8yT9Jqb4/V3v8qFoRkb/R/rzCGzDAuPOdfBwIXtUrTCOWmCyk2FDEOvFU909Z7Ib5IS/pNqI6gcdSDcriLhb7g714e4JXKIPc5QEc1HZb+lv/IykASpdcQDStneHa5QMRtwDcF9ytdWbH0KhUAc4fnDoZC3sgAamZYwASE0swKeLbEtuAVcw/gF1Ewx4Lvok/lcmyNpP0sMnqUnOrYFO4wTwauwk5iNOW3ZlCjPDHhpDLh04KEL5ZbGGE9kwz8UY3UnTjR5IwcBkujqH0f3ZdvcazyF9TVPbSut6iSxysAjhr6idCBFG/QmflPqqUnuVAAEtjUD0FIz7JzwXqGLrDKPUuztRMCZHLo0smPaTtjK3/MFz5n90HfuxUcQvDoqpTzfDOndZGPU3XhM15fyTUO4qqsmd+uiepUuaEb6MptCXobLzuCYr+v/SDYrYHBWy+7Fm1ZZ8KPkV17lhGx/Uw/R7UdN5Dlk2MRKjGGGLIaUTzPzUEyNn2ejkXVChICxhfwdf7wWbni1Rv7kBl/4yLZGHhqd9Nsh4/n1wfyLSny/0S/eU65sOQ6fV4SkEzxxThVk/p3uEeosxjVa/NHbN9pBCS+8+zIkzsH1Uk7QX+EI+IddmlhAfWqEGIJBFX8s7vro29iWY1DtzvVYQVQJLTejwpB9WM/KTOgM5bSdtqeCHP8aMMF7VwqZoa9907ZS4GwUipEsPYrcCU/BBxzQZjHj6PlS6+Qy1AFV/Y4ZbigxtdkzcJd8W3ttbfNUlD0LbVWOxY/6dl9YkJ98z2HUMFLwIo+bA5hgUskbeum3jzCvWUyfOssJRGaJO0Q6uO4IBknqIpxp/QfxOeBuIjBmg/0RQCvmw/kYHjnpDU2tekUUenXc5PL9ktGdbgSACUOg/Ny0vq8Gyw/HG8a7a6ncEu1Fa+USOLajbD2GEg5d4BUI6vhzJlaMeQVSkCUmQBxfKkFmfhT2V4un3JgoZNhOGEdYpXXwcABOJ0/8f89zxGIrpQbgc1PX4wsuUcJUDuSkbdYzoUZcgADecjCisA6fH7D0TX10tkPP0SfgWb+zEWANXOqGS1dk0Y3mybYwuEsSo47LfGiNWG7W7fDpG1DE83UDaaK6BMoiv0LeU9nFVE4nweGZ/H2wPiIvW/5fSuhHYCFTvcm6DaHdkMcy9lfpF6EAQqxoFhRg8r0EnYPX5D6vx1TN1F+cc4j0hezPq3rj9fv/X65/pJzfPs96T5DnsVZqxGp6WLBKNQ8cVJFzlL02QOzo4UPzZBl6RtafC6liF5wY5VUbgVjuPZbPV9A5p2/U7lVV/9RyPPtoqDo4z21S93JebiafKV/jUpZF8SFLrAMYB3JOJbsimpCH9tyfQlFvrh2obu4xtVe9gheWXR+fmSprhvCW7bfQks5xg3naL8Y38BUYEwyqTP2Dd7BTSNtgtCXB329VDHyS1iawsuNCMtYqO4bezQAeHz/EZHSJISXRXJhDD0UFy4ikBrhjhvJAJ0sAzflzo76lInZ+6Q6Qjfb/Cc/2nX4UAXJbtQRB4uqJaIbJ8SebiRURvzPj+P2UMdFWPduck509uKRrtNkkhV3Tynmzg90LLmQvu3BEeAUUQHkfibw/LdcLvYIrTOxmJ+NV/aNhS+SN23nB/tQkVFOzwkOSKZb6ZIo7ROoS9mv2Kas1vbzvbRX3p8TEO6fo3LHbzsepTy501Topn6bqWb95lhJmV2zY6sgpwOcZqb1oSL4nV/8lb+riptejmdsszzoaCH/DyAunPAw2uNVlKEooHwAOKKOIgqQTQabPLNL5kJxcE6CiuZ245W/l5BBk4AG5yOsAR2oPiiEc5uJ7jnIF6vDRrhQUTEQnR1nGWEZjZFJMOlFFLUq+TDxH5wx7KRQXXL5AaA8ZCiGUCE96ucLbiExkQLW8ECnELLTBI4Oqfl/lLIQ04VG4XEfTaGIzsyxJGSgTdMaASvyX+tPzDT8IOUrgS8PHeshb4GOe0OBfmvs0/7lLE18wgKX+hwdXwwifMT9PjGj7m7taZL6Jg71IY9i3NuqGH8odC1rD4V/lwDpxq7fKZ0THiRcjDCy330EsvoPE9z2axBU+ql/p9HRbA9wM4v4BQ0RXlglZ1C2TtzDC07Pqr8+Ai0YnkkORpMtNPawi81hp5UK72TLvmoRzA2sQM6Zvlej/NtqFKF31hAIlGtyKkN1ZLOCITJMTUTPZdJzXXDlwjixBMX7Df28TVmjAtzoZKzp1oMQDoKY4epqzpinIg6phvZyYPtgoBZ4Q6LGue3PVB1hUlZ+gNKtN9GtKXYsNCpGC4mKS2u0E/zSpT4mvmOf/BWdFPB7y1TzixllAEIxQaqgVwUZCFpcEtd9D9WkCnfjiI+Zv2OqElafdC8l3TCjZUADAAkgTTECftHii2XI19Nyauv2OooEmEfpecnfI1GgNrr8a5Tj5EECM62FQzUxAI3cTY07Bf7smc+HSrlmI01T7WclPZbmH4YmMd6GgndLnrMNcF4pgd22jIIKPQadsheAD/IAOE1fDaRcji1oKRBtithYvGlgcNHdrLVfgBC2Bp4neXEmqL88+EA7lhwQc2efzY7t2LMDF4uY3R8WwpHVWHT+qsmJb7DTSwAWPPBJHJTm1gTTIkBY74Vf5P7a84tqz0cp6GihvNprFOI4UQRXlbC9d+U4NPpp2aZP5YEJOg+KlDQTxJoKbkmpcBd9VhXtAATutocOpsbZv0v318RtXfb4TVSPbcWfRleJGd7Rw3LVSUrKw/BKAOwcB0gefRyN5mFJBq7j4sCVMLZU0HvZwDW60DYn+WYZCj4scWcp5lYyfWtv1BsfKWnIg33u3Jphpsy98a4/13I8hh//YxEZjY/2WfwpTyr+D3yjorrtTF36S5z3HUqUb6ABYoHRJqUjSxUPtxR7NKJaOYHAomrbfSte9MN36SZrE+u2wlO4jLwrXoHaO1uxD179cXq2H7lP2l+QuU4+Ac/EXXncYO+vecMHRK3edBp5aHU1479s95qUN6yjyJ86u6c1101dq1tS1pyuzuBv2bqC++k9ZT12Oj/UY9NR738SR7r/hHQ0pLXyoJ7mrAYnPK+VrabbPs9z6CFjfj141ms52wHyTEN0gjEu0AOeUhrn3ZU/BtUEh79LVAFDrJS+Dy8MRk/WLZf7xMkkmR3VHqTLMdFK64CQmAGGNAb5aZq4jAQDb+mC8qHTbr4mZEV4eWS2fVvauavUYe5CX1iDdk6s5RUWA2RoH1eYpy0CICOi5mtAJpA/FWHGnsTE958KmH33X0J4GRe9Vl7C/xbL3Td/c+paPqSVXtMLtLEyIiwb4SrLK1bg/NVN4NlaK6NW+CwSjVh7yIpB/VouMFkzUsmbb33SHTPtc0g8OsR0NIW6qFWIVPVJrcDejv7SZEDG0Gr1mnvzeTusp5qDLUuIvC2qVNENSrFPo1fkrwGanquDMYZIZzP3K5aAocUCZsYVwG/yBcEauoahk6rALOz66Iwgn9+oeup5DxHvnUNxu8r8VfvNMCC0Vdt4hVIkb/ov3kCuItE7vlEOdCHxJZaXzmVObsIhApH6XrUcpm9GiCuw+b6RLxwwF4kP4MbeDd24vXeG9OACgt7sQpbM3fuxAUPGhkgcQ61jTO1trcrrszbeREUCYe6IvIhUiT8kKrfuykx7QHPP+y+MNt/0MhlIiT29Dsl0D4sePBv3sybN5t6SCump7jcvvxir6MOiEqB3PZdRhSd7HaFrI23SUXLVSrAKn3jX8VncpY/KbdxJ2ujW+hMgfYpRS/Amr2kevO/tZMlRVOJKoUWz5WgcvHEjL/pHjVKfVvzVujif94RiLW9lpGdLM5yClGFEltVGlRdOC8YRiuMMGmiW0u5MJn7yGbeml6XUWXLjjBiSXhgfYb43dfgCEPXkGprL7gR7GVvJU8OgJW86oPA33hcCzMAL466ymTDNefWB8/PKV7ZN9ZBMGS2SvRyt6rhscniUWffaf26Oz337sUBmSrDK9XpcVqXvC8ThFRa8wbh+yf7iOKGguP1+DVRNxOf4k/Nr0Hq2e1X/XwNIVkhuWkdIN8Uzsl9AHS7+xqGspbfc6JOiQBfMhAAdcT8p5C53tYwRxu6kcmcR1ejGpCOF5b0bAisJZKANZB+e9qVkDh2cgqPSIkX5A75wYjpel66ITOLweaAz7Zp3ggdDgt1oSBE9s3WEFROPygH4Fi8K7iNJn4zIASRsTKxYHz8drOEC2sjUHOWoRo+eECQLal6MolVJEJiBJo4Coa5FpwuOO67rn9YH2yXwU51IoaWZlt4QSa8EEIJ2U9NNirKOowhDaniIo6eIWwWxK3dkbN7Fv+c90Swtadaa+k6Bv4jr66CvbJNe55nIwcj5ppbpLlj+vbxDMSquF6aOzpDB3LCQ/kx+OsY77jt08UTfGfXoIb0OthDOJz4C+weiiAcM7KDtNy1ey1OJ6y4me0hOwKlDiYFtEjTUCxl5Hc+qVN5u3hovvvKr3Jh9Dwm6Fv7a0LolQ9nALXpGcjzhoBnbI0Y1lq7fl4t6eqRLdSM78AhgxSzlt/NeJSOO4+KphfEV2IoGOip/Ad7wsodxB1bOeFWwe+Ciy4VTVLvU5WcNkL5fGl8A9DkanGDU1i6DO2SpK/XOTD26MkYJUxHLT2gATDxvwWAMhsSVEmtpUu0/rYF3fBp2YqMotl6n8zcrGDYp32pgFxvWFdEAdJPk4F08arV5EgDjIO1U7TGnD0UeDku8AiB6v/rR4vg6wnatYf++L5JNkIhR2R/Ar7sKC0mD0kh7i+F0RAs4rVozWG4M87Li2cMCWgJp8BWkIDLzg4zQweDTcMfGF+MKnmpFuKcU92LbvABAtht/XzYfps57kc8lp5OOz86pBfheqGDkbnMzwAQ6vgettPuLZ8z9hWN0f1e/CXOEi0dWyBi/cyXXjm71+pQOrXszsOfdKfp2vdI1D1K1JCur4E3Uu/WVOlqzv5T+WTVIAC78ZFUqd2d+ooBEDuHuBYq0vWSHNr1JufBefvQGlHqwQMPCa4hPksOlwpnUqpyiWTLx+4UGfaPY4h5LtbsoDtApLDD1/suVGaH6CgPOxjhuKSXPPf1Nmm/o9Ak4sd9PIklTXCln8t3TkLceW4+kOguX5K3FBUrnM6BDc9vpuEad67js5MyhNu5pgtyNiwBKX7AxW/2q+X+latbm5wGlOvCZ/Dj/mpV12A/p29y3h2OvJPDx52y4P0sunltghTHvmZnwANmztaHYAuBqbRVo/MGc9BMfDZjsCNXZeD4TIKmBZctN+uOOHkIulrPBCXzthb2zC9UJ9cqd4fyS/zcucxG5r5x1JQ1ERDLKFlSb0ApBLJHv33dOfIzSCIOtyjB8F3RLxSTd6vubbSmLfh71DX4rct/YwYcDIXZCq9Lex0WCa0MIMmwlI6Q+wYn63J5uA1MqFiNzi2IJLKS6OvW9sSu//O2XFhU7v1bcYcS+pZF5TPoAFQmHElIMnY87sHFfekxcwXK9fpqVrbzfKHexXQdsD3bUCamkjje+ZXILxVGVe6UiK6PAzJ832b66zOamrD4Xkwj9rxkA7RjzneZi8Ovx/a6JxLnBXIJjBjMnMTKcPkYW+y8SJ5WQCeNXDPFWSEOk3W0/Qd19Q+kFPITu/T4pjB7nyaPMwqVZf07kWmAy7P1q+LP+gdGuckzJPNixN4zfZVrZBwZPrK3arhImV/FgLf55jIk1tRi242JdqkH9Tb1+cfMcWGapwyrcw5MhnEAelOHtX7dCUgcAnZy5KwkLcgtbB4B/kHWj1R7FUa2cfmhElv3J8et0hnS+UPZ4Vo5RDmQaN0MkvJGSfyExJSq/WHcbI6et3QecfYpact7hx/OvpJGJA3+68asPR8W0EIQnjrAf/GjGf/B8WxBPNrfwVdke2dhu1V5ngeU0JIzXQwlrZs3hIqmuftZ97ix6P4kRlmjXWQsHE20AJ4+ENYgviyKtNc9ubGk+nBJEcQq/Ta9P1gYzTV+ux+7O9WkLh81sbi6BW+j+AzkKAyp/jodJvvR4UAv/0x2sAX/5js9EjAut+LHPy+nEvHS7xm9BV3KjY7ehr/G/Y1V0N+U0pL1zhcv/5gRhceRcmIjDALjZNcaodVx9a0oo6SfKmofBo5Ru+by1rG9rz7R0R/9cEr9CiQtHJ2az0J+/vkL0YJOFhQ+u6HLcC6PU9+Rhn8pYtzew5wHWrnyqTWfK8wCOnfIoNdR5gYxt9uj2z91JHh53tf+Zho972mbefqqscHzNuJRszTutSlg0l/3/wPIeYb6Z33sjUmrIB62vKcKC/luVeGEnEbBqY34XlPaGWs2OAiLziHQxKZkcXnTDzFQXbTOmN3MTK58TBXSI2hWiQeCH3I+QJV5crkBNi4vjaKKMV02Oeb4EvoOJZU/ln7PDb2gSER7T0APY6CCbvOkjf4Wfs7O3sbc/IJgX3cQWJNQiGBWkiBL8qKmEubDV4J9AWJImWnPXYRPQL/og4n+Dmshl3Dq8r8EV03wMNPQEDTSzKzDqB6p7++L28DdOoBPkVQkE12b53Sq3O5C1QbJI7GcfhA4Fg/yoqHMw9TdgHPunPLCerX8cLlzy2Y5BXqJkqjoCaQN/RzGgEnafqNcOwhZtgrXOM9aT5p9DJrYcCO/XJFQf64tWH82lvwTSD3CHX0snsTV23z5V3C5OMmTGais9UbNVSaaadWNYIpNfU0j25AUPN2IBqJ9a/e3+/xHB6CKB34qTceurD8XCiiHniLDT+JjDjBwJIQ/hRH+T776UuwrUDbKN88iU+ICTcJ71EZNnXFMLm6GYUwJHG0p7Xszk7H2Li4ZyBIfUQPmmJvn3iwSAqmsEdEgFN3UNbKdATg50FGxXS3JQ1qnbywAzijQ7Bu4tGc8rmS5Nk9b1yR9L1LYzM9XqDp+z/UZij3oECjheGIzMeDR1S2Xjgf/GC0xq/71hoT2f4SX6/xvcaCSVkmcRLEtbBWCxn5STgUq+rAVwq2WM4cv392f+ei5wgXGl8zpf25gSt1IhX08tVe3wQdsbiIWqTbZf8EPWQwlkLwn/21Q6vhlDCI1eIsl3Cf/vXsWj8uZEVRcLVLjg8ZD+79pdLxE8HZqh2sqn7Mth5p9kBJTsqv0RrmYF5sFxIAfRhXvkZs8S+e8I5XOXdzoLidq3LnGOnskVjJ9y9SJStMGaPMfwY6IHJnzIAuiL6rC2EedI9whmRHGBgSkbH0oQpmTvqokOdLDZNcwo9uleFEahtC0Co/Y1e6r2qh+OJMYWHpNcMXKOjMX3cxVdjUe1x5OWM6zuGmDDxkHTpCjilfNRdOqfZjI5t5y+F6fMNWFvqC0Fd2V8BIvhiGaJN7AvITi3ZPzCiGzXM1UUxNZDJtSHchac+uWG4RwVJYVnV/821WncBrhJTr6xTFh8fE5BWUxA/tsU5P3xBOUGP7Y6qfl2szmSAoeld7tdU8SBJYqyoI6QDKxSQskhi0l2i05qfgKzL/DQPohYivewrn9FkXddymRqpzGRamrHL7s/RFC+WEdCydaViDhhmoABLKkfFSk9VddX9sGfOqpguZr83DUlhJQCbFPY7C7xTczdZt7Jp6xW38QjklBVfIkO5pGza4TOUYgPcuuedamrSg9rMi8r0Cqrz6guWxVGBPfabId4JYGbPqw+9bM2xIlCosDRuwMqOm5pWg3LPHfHnwa5j0sn1LANrzv8FMF0Ie96e2BTQHVYbx6mcdPfDpfF4/QEIFtseJAc4PhhX0ZzfFkJW/lXiNfQlICkeVeI6Gb58il0lr5qP6QMjWIPg0UEQctulKedw/rnz4e5d0ogRJSzmU0V/tAeVtKkYGDXsRowQgGUHP8L9tzvRy6EgmAYWyf/Jv38SXsgQXmg4dLSsvf+7ZvroNrk+NfpXpqqlDzlRI28+LwUXtMB2fJ2FfLdgBf6fjlnFxaweERGbUYj7gvCgzzFtM8Gk9ak+6tAE0gYLJxkmN+VLEeb3KPyVirnDI5FlBUgR5cd9kWwaOrQzB5Nq0b+M8a9UccxS1BlfGAnRNXDFWjJQL9vJrUJ196B49Au75NfccJkjodQNpVpi6j7XFzvisxPu4htMHvyNXUcGj1xg8pHXaO63v04+vykY2c8AZ0LD5HlTCOXzIt29SD5lJOg6dcbqP9RoKInL6tuXiRG2PMK97WLjcbDc7X845Cr/WrqSyvLNnoZqkqM+sJHZVQXuWzJZxgzXrGxkoM2qqPwDJKwpmuySvk69D+rkrzzzdHr6LxF3+EoPhr47jAK/HRcEQ59j9WnQVA4mYeautl7wOq2YXx2P+CGwzokVdOpEKB1F2HRUGXguL1kYV26d91ee6AKEa/NuLG/pNM4NIeo74/GhXhfkWV6uPNTpTHALYh4bA/b1xyTv3RGEadmMs/QV+cmLkDfYBbVnshVJKWNVwcpBmdbjefTCtO8K4Hs46JKHbtcAPchLE1Q636n9F+RAIsGotTzBd158uOzVMNEX2H8O8GfMKAQE+1++/oxoFJ1GUtpK8VhepN3b+Ge8SskYZa5vhBgha2ACtmOIUFfIEOtuaSxy3f20vZzqFYSU57wJtGqvi30Gs//zC9p41X9lgpn6TeBobW8PscHqLyKuDe7EOtFbqqB6q7+DaI24JFIhd7bCXez6tNdwvvjPRWAIPMmVw1NObtU5qpJuobWRPwvIlp6lrnWMBL3TC05YDvTxL8gb+MIaaK7bFDyatOJqkvRuA+0Ty7VNiS7/61rAmgS6HO8OWEWdBLA0yPG9eKgjbfkwYKqhkZczZQK4yln/r9Eh39lB6kniAbY5e/BFB3epFAJxo526aBlGF+0nQl8Vkk6OtRDcN9IXyYPOrs2B1oGTUZKxh5xRDicPRzQ3DE0w9Pts3l1Qa6urdZdEtsow8axnUhD+CIik1jH8Ad7nqgDsqbUOnWc2lNiLY/RIXlSaG1dpHQbken9J6NCXoWO3/sGuo/fb684PgDu2/ua6L+3sEMyXENpQ4aQTqx0xXuWfM5/c3FjCD5xrOoV3X+NlDGYU1mRzO6YpuqG1XX53XH9qZlDRAk8NjxL0umq1ZWnJgjI+9S4LYEtHLRNP2q3vKsL5UI4DCLuSkn4t28eFLh+v5NeZCCij6tHK8KoTlGAIpM1mxK+21avTRGpKeVSdKi66HDacK9U56VKNCDqBy/YVxclggauXib5MGbbZfdBo6PedxYBdbOgYz2PjFF8Rb3cNuHlbyjjpZpP/SMxd+Jd5U5ZMIo6sfaTbiqs+p+/FFiTrFI11apYy6503ef/IjOJLlKFyXnNDrieRMNTUTfnfmFc40annfHn70TJnjJO5x2c+mKI+SYSLYoZ0CbDrqzXhvNztvhLxbbZA3yJgAs6V0SGBbMX22k8Sf7XHtjM4Pw4e60SAhsGP9TQKrz/jTxrG/DcuT8D6IVC95bJxODrgMEQr0kLXWuOYD+pSH6sZzj6cBHlLFKhtIytjyCPQ0g+WiaPVcG7XKy+4ds6qTMR0D/CUa9mW1sK6II/dT8Jmm2uiwKQJYcOw7BFFRRIQyrk9GftxUX9QdyfUjHwJR+wndjnYmFSGN03ZzVS1X8zjV/WNuwTlNTBeStnSi61fWYEBFWe5tY8wEWqEDTCcCjWkGMIV4OxMLwqgWT115oB/pHWTqLr3+/r7/hpcxQ+qiCsK2MsGrxD49yiy0LTKhO3l9sFfeJ4/b53glJtfVAKJ/LReMtpYLfhC7I62RiQ8QKTue2z0Rm3SJg+PfeUFnMa9Men9p5AK8RxSHCd8qCibXcO0nqZX59Lp4goYN0kESqiVJFOWOdhzn4NLTa6aKML/oFpg7CgtUnVg733bD5DbFj9w+aa/sD0xj5wIV3rRD77X66BdtrXDWRtxE1mFNTixcIZ0FpG+AHGnB++j394UwlfpA2V8YMhxCXtrl820wAdHO6nmu2331wGkWfG7YF4x03LmD/ywXgqVPssB1cwytkrY62+soGONkpiiLU+dFWdgaDHe5cmIIw40JvfGSZ40oE2cm45fMRO3pgWw8hIJUALPgx0a9ItSC418TCJv0dczvkV0ZUtxpnW3k7HmD8241bYvMrPvnY6UByAUbzAkk6QkDbqJ1Rornr62Fa87w2ACuRa/XGGhTejpbTKV20B3C0x/GP8JKo5zl69t8rD2/YFN3VP3EqkaezMhrtf/IEdWCbx8v8lQCm5tNIswQvouxAaB99IynAYuHrnQSYqnjzVyqI3gn8jrezs5tvo12j7U/+w9NYLK6rUVAj1acJ7sw5Fdm/RJOI10LSQsqQBqKAZjCHWvRU+zIzAPZ5BfocVciMHQavXpS2ZRLncMwKYyHKC2M5ijdhVxGNm6koFCqgfdy0bhXNBRN58qULjIP2TGZIb1wo4fE8HxK/zMrpiAhbSJxlD/TqvBrtN/4C44MTpdqYW7U8yi040WWYNbQnjObETbWvxA3Cr8IrO/g7eaQsb2ZeR6QFYwGtQ+RhycZvYX1xtYNQj/+g2Bws99Z9Lx6HioaTyiB6s9rXUeiTwa5q0xvpR2vtTtijBhVcTaMV3t/qC9nmaQ0ALl5pmkezLeOdwJpiLmxQ+h4j0q9moYf5mkV40Ngfkp13ZCHzalb2EEHMTLQHHOPUlBVPpYGFuAYgpoof52Mk3Cn5kEKw9/oihmtBr55AaLJfPnDvn+tPvXM8FpA2zk1wtVCaFeHAmaou3m54fBRkDKv06edzx1XbAUCiYRxmF/KqNXmGZeuf1J5Cu+ThEByrFm6ojyZUSIUngW06wfWmGRiQ6plFxrcyfiWOV+oxYl1MR1j5gV6oUfyKydQj45N6vpck/W8Tx5npuuPM9OemMv89QQA/04R/RyVArhV6DWCWaEaBAELUtCMEzcXMNPPyVmj/NXQsuf/6jktZpAsnB0DeQXaUC8r/A0z4UkOlFCB/KyTe5XSU9hw3zC9krrRzW5xjCtwiihBMcXe42vR6l8hH2lHCntZCJaq9Cki1HxjMxIOcYCs7cjEVrYYv0HgCk/CkIN+pMNHmKs5waOpTfwoWGN49Ccx6VXySnahVoGD2axSQnzbGexNrokgSIAxeyneXdiHDOjwMqLnIEJL5A6O9aeC9vg3ZnkTeDyBRB/iQG4P1pPuiVNapOf8ciik0eeEthYGq8MnZrCDM8dZiXwXufBpmAgSNIsm1sJQnpV4q59FbFnvzy+iXtB7WeEgAb2OzGgKjKnttBLiF2lvfqxurJCtgnHR2ABmy7GWgo6VPcuFAw1kJKlKxvw/NaI3/XKssn7BLHBqE/4fVqjTKiXEBvtZv0KQ8ILiuPXloQuEJx2/4Tt/86Yq+dVtQJtJ6ORWcOXQusEuuVYUkEp1OkZN3r9RozarqiMqvz6coJObaQdKdx2LTs0Liwx/Vf1TFJ3y5eIP6eR1Nzk7wvPHI2D7VWAxSCDFhSub78P7mnAZ89C4Ei/oaotFC1cCwwVD9/dbQDcKp7b8l+tu7wRGLLVqnLKTPEVp6ABVxndFeWxO7iEsnWDLslE9McX90I6S0rXlY2ecRjfyN8NWRI/XUFLKuPsAe3ubEiJUQL2FypDdumG4D7/yExIVJMRFQZ+1cLWfmA9V6EV2e+Ll+5L1lCmjh/DAc4gtU8VHw/ktdx4Pnbjm9eE24qu44+SPBC15g1I4CdELbisjVTzWLrufwdSqKo1jWlnQBHc27QUVEfOagZzjJ5QS/iylOmZw81A13gw8ZOB0fMyg+gEcorMZN15vY/8rExQHehZJYRCk0UAXv6Viti7GKPXUHWxQmnpcb51FHZm/ava47VFAZzgDcKomxBgffqVYrVQyPs2Jmss9CqKoQ/CF1XLdisYcs7CRPSmkm4ZZaKW9j2Hd2/IhdeM32pVUxigiMgNn5Xs5IqWhB00ApL17vWBtWR8LuCA/zILCp0/XbyxmwkIiM74lOWBBSzc+wMsU7yeeV+DxKHqDd7CzF4eiPc7GT/ipHx0buBRXo+2y3MDQ34kP6V53BrqKHIDr9MzhHCZqaR3KQarDegZxgHuKlcgJbksFwO0XNzCbwmsDxEvqHhOGI5aQJQOYV7y1bSQUQVpYBinN5sGtr+v2hPtJ6y+4L8/qkY0WRtuppMMpQS9bUuBC1WUynxks9UJrP5PJyop24pf4YT6sjNPv3X446nPWJR1uA/n7ra4Us1kUKy7tEvzCFC3yr88Yyjn4xJtMsgzITj6iSncMXmI1f/jPiL2xpbTnYbRGXa+sVy/jVaYakdo6No5kpxutuCmEusLBYd8V32xWBya7Gl6/QFNNWS+l/mcqwp4iFrwh5s6W6FIcx6pvnqVBXuvEe94UelbzyoVJ19PiAX3MntCFixx29LPb7fuDfI0MTRmI0hfzAr0X6ZbpYrE12om7IgiCsxgnDsD3XWNIFA8q2SJk0mZMjHM8gVH5lISw//hU+cX/8CQVvW5Yvu90Ic3/NZ+G3goYY58N/9xdW/ibIo6o0hqSUyiTxMbutxBCXOnFZXjxO9z4xKNGbAO0jaLWN7Lc4StgBT4jMt2s+VH3Ehp8AtyDYK5YAOj06bv1FE/OfYksDosojpPa7HK6kCThvwfp96i4SfHr18wTw2EFaV139LEfbB1Al70MsmIE3I/K7CfYxbnAB5aQ5/Ua5Uii/de1JA+B7YoXbpYH04nV1fnOhOdFm/0wz6+78qG0nU4PDwyB9DAKpu16cJ8FfFW20Pf+rhZS+prVM41M2cZFqAo4N2tYZNkatePDm6YaAdjxXEx/4sMQLxTZ64tyJEKstCF2n+IF4qw6DU97yO7HICrjIrKurfHBRToSLBB0cRmGC9Hk/8BmDAckiJzbaBwvHA/9ETvIpLC/es+92d9GWOKHL/dW7opBwhTVjyrD2JZqoWADE8gmAiBx8ouRVd3y+QDUvl9tIxpqOn0wV5utpeWTACUxbh5Mr7eU+xBzkGhVLUOw0iJOsQN6UqJx/rPFmlU0KW2d7j2N4c9b8Ealq9y1BMD+L8nw9OIRFHvvBPwxav8KQlmH0NcouDXP7qh5m19TxwdQdV9Rmm3bsflAwo0GBs0MI+ihPbv83pyEkGDQHwE2SW8Tj2bbbbciRpHc8wVKW9hhRw5s4lOnohijz+K5iH+o7s+qziR7OaczBk0az9U25Q7JN4mWg5Ie39e4fFwvMASdTGp4yfLNWWD2zlM78FRqxGSLCh3RR5jur6w/4iExM6lX8g/Nl6UmoYqVqzyctrFF6DwiCOJvYd1PlXDGeRlZd8C1P77l0ueQpDYzHCMP4DxEle/k365+iOZ3F731GpzsZXC4KAsUajHfpv9V6oCj2G8uN2kkfW78EmpZ2UWjmDinPHltTjham+Gj8I+AWUZKyPXxqUJRG2J97By5narRBvfuW7vTsWBQ9tiQnQZuJzmbuLLS56D5I4lkQdnQuBiaex+2A9j7883sgEHi+oDPQuQz7nuUgkMDko4U+6hJVJ1pYLr46vWEvms8VzFhA6PZsN6a7uD25Op6+U315fPlPB40DBuiXJdYNkB28L7Mrnl7rN0m96X4Z3P8xVjuvR0op9XwX++aioO8BDmq8flV+4VLnu8s8Cskt0sp/vuGj0BPCichBRFSul8fW2Hict5JDVdGNWSyLbvgYGvQRgz7K9ZbihRyPHmdOjA92AFrEnU/8RFufaJjDjGPRHgcQjGzh6loCHBGrF9rJuAXUdxnPPGSfwfnsbKMbFY/bHTxXj/OWoeidrVIucHxNtDdxmGgn0cnwMhk2d88/ahx8qWpZpSoqpoeWUb0BSk6VDWJgxx7eLYZ2HoCdyTRGtkXu38A1N/3LhEHQH1T7RqkNwht1pgmlUK0MJX2yv1KN0FkZuP30iSmjnrbz/rs9eBsjSIrNT8AEJiKb3a1oA5IIosSSAXeExZ6T0FjC6wOc7nmdnei5QRhG5eBZRXp44q9cHyl66NxeNzWn1mo6ZVb16SIKGFUobCy2lRwEpmqBC1/i3b2n/paizSJdnSRsOuQ88aCnQwnqUmB+rmeG+iIsZBFKZIBvhCwCP5xCXLNwrpMWxPqaxhRl9og0WQdky4zzDp78yoqZ1oUo1VObba8JyGGLMo72+yaF3zmVFX2dFIUYroVmvlo2auASbiU6usLnoKY2oltGs9oXD4cx4T5NRseaksTEtoNJYqZiKHlLNqU9VKNC4GCEqRQzKb6sxe5Oi8jMZzlMoyFIZv5EVdF7w5BBirKY7456WAVdvlrd13VONDOq6NnVPCPaRfHnnT81iI/lmkzff1W6O5j9H8v9iBE0trVYABWvmFJG5ueGuT1dUnYuzFqBPixfUHG9Kv44c1y2Zgie6YbnQzXJKZlmIV24VyzaqCvbvaW39f8oHkPmv2Z3OMNl+oOK00MIjtCeLMdPp0xlhmviMOWYADD0uI03KjGeEHQ+kVrwbkKpw+8ZCBF1xRUmUNUKrb5lIlqBxLiQ1oV5RaHi6Ow0rOgbtXH4XRSyJ3U80UVK3rq8JWZCgcjmH3AR613cVeQJXzjpl08TXPel3KrYnDeZG7Bz2ZXvDQ+JW9voneCRyxpH6SkzpjsMT/1vT2qhdZGnm90UrwuefnxPQWlpg0LG+AxBngfI6eL1FQSev4BpAkUIn/B2c+9Vunc+868KlCwbc2/w1GNvTuVKjFFSzgjUdf1jkGW1mafK2azXLR+e2Hd//1e7dt9RXTZ0xE+2Up+9q/5etDZOXFke5T0b7/oA1kBgPFJJL4GAVOg03O8gEUevmY3iXE6/Xa3vJKQAs6Whyd9QuDU8fRugAsjOd1BI/JHijQpVp2dNKF9fiieCJnXBKLaB9kDjnHcVhcxvPwxHMGSWnlgAs6p8iwZxQal70sJWo3Py4b8u2MLCiEGxDpMLi8WazTbed8kx1KrM6FYO0fWrVFEtZfpZ2ye6BeMxn3K6yuuL/lf707OoObq6L9FfQqFrWHZAZwHP5xwQtgt9PLy9sW1jTU6gu9DUSgXssyM1IDKp49CfCU+QXDnZDDtgOfkFPjDAgvMms6fRdhkIO0yCP+AweM70lf/GpUp3f52PLSCtB/XmyUQ/gvG3zNEtrnUgD09QV0LhAnT4vbPJinDCnsufdjRk/T7poS9c42QTOaZiAz/htayQ581hG95+le9Jc5FQvh7atq6k6fttbxbLqpgNU1jwgIOhG2tbjss0czN1+a4rr9PKPkT1MKHG/P0GWw/ej/vPqEhi4s0IAqzatnCP+3Y2tACtoZzK4Nwz0qRUj6oC0J8KlM68Y05GEmRfR/PvZO8NRWOL1StDHQJql/zLuu1zyzav9kvvgb6twchjn3I4/oH4IVwSSj4ge0aSk8uDQGsSSjAIhfm5iXFO+49Z377s1PuI4M0dkc7kSN57oReln//SJP/i/uk7dUNqE17dA03lR5TCC+lI5H7/ubKLuucZ0KCARMmsuimCNRXnzJcV/RNzOLNU1zUSrB+ACdcwaq1x1rokfOWcK5Z/IaCpyUgT1sUUCJyTchEabgANP7jYkXrdq0lW2xu462FZgdQUchR4bPzJI/SlzeVf0kgjRy7TOuhZi04y7c6Yj7GsHimRAjzOocmxi5uIs1AytJPpRaON+mOIZHvQSPVTygCpO4J9qnLJN028RCi+wAjkDMIeR8bxLp+LotxFgocITEV0dLrNB+XpvD8m6E9980wC4cripGiUF4hKDf9UlLoB8vz+abNusXba91inLW/qZkQ1Asi/V+bgEuid95mJ5Z+KviEy6wXz74+R2qR8BDcBWNVjlIyEH1mQ/t4Ya7vkubZ/ErKj+V5p853U0TkCmICcZBzIHCEzHr9mSeSkKSp03cv4JKWWlzRtjDqjkUn6VvI+Xs882HTmCPoW/q0WZ7xvyvK+Elxx6gwGVPF0NMgPNbFAnqvATFQA0g2t7ZGdBX2Pm3FRXVRKXAIycws/GkPQmeyrFPBnhaX9AvM+c62bpoehkjkAJAACDHrsnJZ5lQimYku+Ju62dlpD4A8n7xlGFJC87/wd3vhis9wnrq+zfXmblJTyTE3HDqUSYROfown5bz8v6vCXvhgzv/d54PfpQAOELjJ0uYcWCDZA02bwRKwp+pCdqIkvfVMi47jcaZyh75Fzkw+hpjran3OYJJhvJWsfnQBZZBvutPQ1rIrdDQKZt3/y7+9Ygw1EsQ2qj3J3aaVlTfZ4RsnkKK5VdVF1IEDVeK2nUB32CWjPHdIw1dFv5CrdgWzjSEUaKAAAAAAAAAAb1GA5aFAJMgMjIXAyIsXoRaHI94lPEtyxLPaUtwH1vJAVxTWzUfTRH1pZLXkA0IS9wAAAAA==';
+const PET_LINES = [
+  ['Joško', 'Di si biu'], ['Joško', 'MAAAAKOOOOOOM'], ['Joško', 'Makom, najljepše ime...'],
+  ['Malcolm', 'De biu'], ['Malcolm', 'Kam ideš?'], ['Malcolm', 'KAAAAAAJ'], ['Malcolm', 'Joko gup'],
+];
+const PET_GREET = [['Joško', 'Di si biu'], ['Malcolm', 'De biu']];
+let petsOn = false, petLine = null;
+try { petsOn = localStorage.getItem('pets') === '1'; } catch (e) {}
 function petMood(inc, exp){
   if (!inc && !exp) return 'neutral';
   const sal = inc - exp, band = Math.max(10, 0.05 * Math.max(inc, exp));
   return sal > band ? 'happy' : sal < -band ? 'sad' : 'neutral';
 }
-function petSvg(kind, mood){
-  const D = kind === 'gljiva' ? '#4a3527' : '#23262b';
-  const sparkle = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#facc15"/>`;
-  const extra = mood === 'happy' ? sparkle(4, 2, 1.1) + sparkle(96, -6, .8) + sparkle(100, 30, .6)
-    : mood === 'sad' ? `<g transform="translate(50 -6)"><path d="M-6 9v6M1 10v7M8 9v6" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="1" cy="3" rx="15" ry="6" fill="#94a3b8"/><circle cx="-4" cy="0" r="6.5" fill="#94a3b8"/><circle cx="5" cy="-1" r="7.5" fill="#94a3b8"/></g>` : '';
-  // oči, usta, rumenilo i suza – iste za oba lika, samo na drugom mjestu
-  const face = (ex1, ex2, ey, my, onDark) => {
-    const eyeC = onDark ? '#fff' : D;
-    const eyes = mood === 'happy'
-      ? `<path d="M${ex1 - 5} ${ey + 1}q5-6 10 0M${ex2 - 5} ${ey + 1}q5-6 10 0" stroke="${eyeC}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
-      : mood === 'sad'
-        ? `<circle cx="${ex1}" cy="${ey + 2}" r="3.6" fill="${eyeC}"/><circle cx="${ex2}" cy="${ey + 2}" r="3.6" fill="${eyeC}"/>${onDark ? `<circle cx="${ex1}" cy="${ey + 3}" r="1.7" fill="${D}"/><circle cx="${ex2}" cy="${ey + 3}" r="1.7" fill="${D}"/>` : ''}
-           <path d="M${ex1 - 6} ${ey - 4}l8-3M${ex2 + 6} ${ey - 4}l-8-3" stroke="${onDark ? '#fbfbf8' : D}" stroke-width="2" stroke-linecap="round" opacity="${onDark ? 0 : 1}"/>`
-        : `<circle cx="${ex1}" cy="${ey}" r="4" fill="${eyeC}"/><circle cx="${ex2}" cy="${ey}" r="4" fill="${eyeC}"/>${onDark ? `<circle cx="${ex1 + .6}" cy="${ey + .4}" r="2" fill="${D}"/><circle cx="${ex2 + .6}" cy="${ey + .4}" r="2" fill="${D}"/>` : `<circle cx="${ex1 + 1.2}" cy="${ey - 1.2}" r="1.2" fill="#fff"/><circle cx="${ex2 + 1.2}" cy="${ey - 1.2}" r="1.2" fill="#fff"/>`}`;
-    const mouth = mood === 'happy' ? `<path d="M43 ${my - 1}q7 10 14 0z" fill="#e86a7a" stroke="${D}" stroke-width="2.2" stroke-linejoin="round"/>`
-      : mood === 'sad' ? `<path d="M43 ${my + 4}q7-7 14 0" stroke="${D}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
-      : `<path d="M44.5 ${my + 1}h11" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/>`;
-    const blush = mood !== 'sad' ? `<ellipse cx="${ex1 - 9}" cy="${my - 2}" rx="5" ry="3.4" fill="#f9a8b8" opacity="${mood === 'happy' ? .85 : .45}"/><ellipse cx="${ex2 + 9}" cy="${my - 2}" rx="5" ry="3.4" fill="#f9a8b8" opacity="${mood === 'happy' ? .85 : .45}"/>` : '';
-    const tear = mood === 'sad' ? `<path d="M${ex2 + 3} ${ey + 7}q-3.5 6.5 0 8.5q3.5-2 0-8.5z" fill="#60a5fa"/>` : '';
-    return eyes + mouth + blush + tear;
-  };
-  let body;
-  if (kind === 'gljiva') {
-    const cap = mood === 'sad' ? '#b0736a' : mood === 'neutral' ? '#dc5a43' : '#e8503a';
-    body = `<rect x="27" y="47" width="46" height="45" rx="20" fill="#f7ead6" stroke="${D}" stroke-width="2.5"/>
-      <path d="M8 52C8 22 28 8 50 8s42 14 42 44c0 6-6 8-12 6-16-4-44-4-60 0-6 2-12 0-12-6z" fill="${cap}" stroke="${D}" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="29" cy="30" r="6" fill="#fff6ea"/><circle cx="55" cy="19" r="5" fill="#fff6ea"/><circle cx="74" cy="36" r="7" fill="#fff6ea"/><circle cx="45" cy="40" r="3.5" fill="#fff6ea"/><circle cx="16" cy="45" r="3" fill="#fff6ea"/>
-      ${face(41, 59, 69, 79, false)}`;
-  } else {
-    body = `<circle class="pet-rim" cx="21" cy="25" r="13" fill="${D}"/><circle class="pet-rim" cx="79" cy="25" r="13" fill="${D}"/>
-      <ellipse cx="50" cy="56" rx="38" ry="35" fill="#fbfbf8" stroke="${D}" stroke-width="2.5"/>
-      <ellipse cx="34" cy="51" rx="10" ry="13" transform="rotate(${mood === 'sad' ? -40 : -28} 34 51)" fill="${D}"/>
-      <ellipse cx="66" cy="51" rx="10" ry="13" transform="rotate(${mood === 'sad' ? 40 : 28} 66 51)" fill="${D}"/>
-      ${face(35, 65, 50, 70, true)}
-      <ellipse cx="50" cy="62" rx="5.2" ry="3.6" fill="${D}"/>`;
-  }
-  return `<svg viewBox="-6 -16 112 118" aria-hidden="true">${extra}${body}</svg>`;
-}
-const PET_SAY = {
+const PET_MOOD_TXT = {
   happy: () => _t("Super! Više zarađuješ nego trošiš."),
   neutral: (inc, exp) => !inc && !exp ? _t("Još nema unosa ovaj mjesec.") : _t("Taman – prihodi i troškovi su podjednaki."),
   sad: () => _t("Ovaj mjesec trošiš više nego zarađuješ."),
 };
-const PET_POKE = {
-  happy: ["Bravo! 🎉", "Tako treba! 💪", "Štednja je super 🐷", "Nastavi ovako! ✨"],
-  neutral: ["Pazi na troškove 👀", "Još malo pa plus!", "Ni plus ni minus 🙂"],
-  sad: ["Ajmo malo smanjiti troškove 🥺", "Bit će bolje idući mjesec 🌱", "Treba mi zagrljaj… i manje troškova"],
-};
-function petPoke(el, mood){
-  el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke');
-  const l = PET_POKE[mood] || PET_POKE.neutral;
-  const line = Math.random() < 0.25 ? PET_CATCH[petKindSel] : _t(l[Math.floor(Math.random() * l.length)]);
-  toast(`${PET_NAME[petKindSel] || ''}: ${line}`);
+const pickLine = () => { let l; do { l = PET_LINES[Math.floor(Math.random() * PET_LINES.length)]; } while (petLine && l === petLine); return l; };
+const lineHtml = l => `<span class="pet-name">${l[0]}:</span> ${esc(l[1])}`;
+function petsArt(mood){
+  const star = (x, y, sz, d) => `<svg class="pp-star" style="left:${x}%;top:${y}%;width:${sz}px;animation-delay:${d}s" viewBox="-6 -6 12 12"><path d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#facc15"/></svg>`;
+  const tear = (x, y) => `<span class="pp-tear" style="left:${x}%;top:${y}%"></span>`;
+  const fx = mood === 'happy' ? star(-4, 8, 16, 0) + star(92, 18, 12, .7) + star(60, -6, 10, 1.3) + '<span class="pp-heart" style="left:58%">♥</span><span class="pp-heart" style="left:30%;animation-delay:1.6s">♥</span>'
+    : mood === 'sad' ? `<svg class="pp-cloud" viewBox="-20 -12 40 30"><path d="M-8 9v6M0 10v7M8 9v6" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="0" cy="3" rx="15" ry="6" fill="#94a3b8"/><circle cx="-5" cy="0" r="6.5" fill="#94a3b8"/><circle cx="4" cy="-2" r="7.5" fill="#94a3b8"/></svg>` + tear(52.5, 53) + tear(84, 49) : '';
+  return `<img src="${PETS_IMG}" alt="Joško i Malcolm" draggable="false">${fx}<span class="pp-hat pp-hat-m"></span><span class="pp-hat pp-hat-p"></span>`;
 }
-// kad se vratiš u aplikaciju nakon dužeg vremena (12 h), ljubimac poskoči i pozdravi te svojom poštapalicom
+function petsPanel(inc, exp){
+  const mood = petMood(inc, exp), x = xmasOn() ? xmasInfo() : null;
+  if (!petLine) petLine = pickLine();
+  return `<div class="card pet-panel${x ? ' xmas-card' : ''}">
+    <div class="pp-left">
+      ${x ? `<div class="pp-title"${x.go ? ` onclick="${x.go}"` : ''}>${x.ic} ${x.t}</div>` : ''}
+      <div class="bubble" id="ppLine">${lineHtml(petLine)}</div>
+      <div class="pp-mood">${PET_MOOD_TXT[mood](inc, exp)}</div>
+    </div>
+    <button class="pp-pets mood-${mood}" onclick="petsPoke()" aria-label="Joško i Malcolm">${petsArt(mood)}</button>
+  </div>`;
+}
+function petSay(l, bounce){
+  petLine = l;
+  const el = document.getElementById('ppLine'); if (!el) return;
+  el.classList.remove('pop'); void el.offsetWidth; el.innerHTML = lineHtml(l); el.classList.add('pop');
+  if (bounce) { const p = document.querySelector('.pp-pets'); if (p) { p.classList.remove('poke'); void p.offsetWidth; p.classList.add('poke'); } }
+}
+function petsPoke(){ petSay(pickLine(), true); }
+// svakih desetak sekundi kažu nešto novo (samo dok je Pregled otvoren i aplikacija vidljiva)
+setInterval(() => { if (petsOn && !document.hidden && document.getElementById('ppLine')) petSay(pickLine(), false); }, 11000);
+// kad se vratiš u aplikaciju nakon više od 12 sati: "Di si biu" / "De biu"
 function petGreet(){
-  if (petKindSel === 'off' || !PET_CATCH[petKindSel]) return;
+  if (!petsOn) return;
   let last = 0; try { last = +localStorage.getItem('petSeen') || 0; } catch (e) {}
   const now = Date.now();
   try { localStorage.setItem('petSeen', String(now)); } catch (e) {}
   if (last && now - last < 12 * 3600e3) return;
-  setTimeout(() => {
-    const el = document.querySelector('.pet'); if (!el || tab !== 'pregled' || !$('#overlay').hidden) return;
-    el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke');
-    toast(`${PET_NAME[petKindSel]}: ${PET_CATCH[petKindSel]}`);
-  }, 1200);
+  setTimeout(() => { if (tab === 'pregled') petSay(PET_GREET[Math.floor(Math.random() * 2)], true); }, 900);
 }
-function petCard(inc, exp, sal){
-  const mood = petMood(inc, exp), name = PET_NAME[petKindSel] || '';
-  return `<div class="pet-row"><div class="pet-txt"><b class="${sal >= 0 ? 'pos' : 'neg'}">${amt(sal, 'sal')}</b><span class="muted small"><span class="pet-name">${name}:</span> ${PET_SAY[mood](inc, exp)}</span></div>
-    <button class="pet ${petKindSel} mood-${mood}" onclick="event.stopPropagation();petPoke(this,'${mood}')" aria-label="${name}">${petSvg(petKindSel, mood)}</button></div>`;
+function choosePets(){
+  openSheet(`<h2>Joško i Malcolm</h2>
+    <div style="text-align:center"><img src="${PETS_IMG}" alt="" style="width:170px;height:auto"></div>
+    <p class="muted small">${_t("Panda Joško i gljiva Malcolm sjede na vrhu Pregleda i pričaju. Sretni su kad zarađuješ više nego trošiš, mirni kad je otprilike jednako, a tužni kad si u minusu. Dodirni ih!")}</p>
+    <button class="btn ${petsOn ? 'primary' : ''}" onclick="setPets(true)">${_t("✅ Uključeni")}</button>
+    <button class="btn ${petsOn ? '' : 'primary'}" onclick="setPets(false)">${_t("🚫 Isključeni")}</button>`);
 }
-function choosePet(){
-  const opt = (k, label) => `<button class="btn ${petKindSel === k ? 'primary' : ''}" onclick="setPet('${k}')"><span class="pet-pick">${k === 'off' ? '<span style="font-size:30px;width:44px;text-align:center">🚫</span>' : petSvg(k, 'happy')}<span>${label}</span></span></button>`;
-  openSheet(`<h2>${_t("🐼 Financijski ljubimac")}</h2>
-    <p class="muted small">${_t("Sjedi na kartici „Saldo mjeseca”: sretan je kad zarađuješ više nego trošiš, neutralan kad je otprilike jednako, a tužan kad si u minusu. Dodirni ga!")}</p>
-    ${opt('panda', `${PET_NAME.panda} <span class="muted">(${_t("panda")})</span>`)}${opt('gljiva', `${PET_NAME.gljiva} <span class="muted">(${_t("gljiva")})</span>`)}${opt('off', _t("Bez ljubimca"))}`);
-}
-function setPet(k){ petKindSel = k; try { localStorage.setItem('pet', k); } catch (e) {} closeSheet(); render(); }
+function setPets(on){ petsOn = !!on; try { localStorage.setItem('pets', on ? '1' : '0'); } catch (e) {} closeSheet(); render(); }
 // =====================================================================
 //  PITAJ CLAUDEA – pitanja o financijama i o aplikaciji
 //  Poruke idu preko funkcije "procitaj-racun" (mode: chat). Alate (zbrajanje i popis unosa)
@@ -2954,7 +2934,7 @@ BRZI UNOSI: gumbi za česte troškove (kava, karta) koji se spremaju jednim dodi
 OZNAKE: npr. #ljubljana na smještaju, hrani i prijevozu – pokazuje ukupni trošak po oznaci.
 KATEGORIJE: dodavanje, uređivanje, brisanje kategorija troškova i prihoda s emoji ikonom.
 UVOZ IZVODA: CSV ili Excel izvod iz PBZ-a ili Revoluta („📂 Odaberi datoteku”); aplikacija prepozna stupce, duplikate, bankomate i nadoplate (kao prijenose), predloži kategorije i zapamti tvoje ispravke. Revolut: račun → Statements → Excel/CSV; PBZ: PBZ365 promet po računu → izvoz.
-FINANCIJSKI LJUBIMAC: panda Joško (poštapalica „Di si biu?”) ili gljiva Malcolm (poštapalica „De biu?”) na kartici „Saldo mjeseca” – sretna kad su prihodi veći od troškova, neutralna kad su podjednaki, tužna kad je korisnik u minusu; dodir je razveseli. Biranje: Postavke i ostalo → 🐼 Financijski ljubimac (Joško, Malcolm ili Bez ljubimca).
+JOŠKO I MALCOLM: panda Joško i gljiva Malcolm na vrhu Pregleda (uključuju se u Postavke i ostalo → Joško i Malcolm). U oblačiću govore svoje rečenice („Di si biu”, „De biu”, „Kam ideš?”, „KAAAAAAJ”, „Joko gup”, „MAAAAKOOOOOOM”, „Makom, najljepše ime...”). Sretni su kad su prihodi veći od troškova, mirni kad su podjednaki, tužni kad je korisnik u minusu; dodir ih natjera da kažu nešto novo.
 ZAJEDNIČKI RAČUN U STATISTICI: troškovi i prihodi sa zajedničkog računa ulaze u statistiku, budžet i Pregled pola-pola – pola korisniku, pola partneru, bez obzira tko ih je upisao (u popisu unosa ispod iznosa piše „tvoj dio”).
 PARTNER: povezivanje kodom (Partner → tvoj kod pošalješ partneru ili upišeš njegov). Zajednički troškovi dijele se pola-pola i aplikacija računa tko kome duguje; „Podmirio sam” bilježi plaćanje. Privatni unosi i računi ostaju skriveni.
 POSTAVKE I OSTALO: ime, računi, kategorije, ponavljajući unosi, partner, uvoz izvoda, „⬇️ Izvoz u CSV (Excel)”, Jezik (hrvatski/engleski), Tema (kao na mobitelu/svijetla/tamna), Božićni ugođaj (snijeg, lampice; automatski od 18. 11. do 6. 1.), promjena lozinke, odjava, Dijagnostika (za rješavanje problema).
@@ -3286,14 +3266,14 @@ function renderPregled(){
   const by = spentByCat();
   const rows = Object.entries(by).sort((a, b) => b[1] - a[1]);
   const max = rows.length ? rows[0][1] : 1;
-  let h = xmasCard();
+  let h = petsOn ? petsPanel(inc, exp) : xmasCard();
   h += renderAccountsCard();
   if (favs.length) h += `<div class="card"><div class="muted small" style="margin-bottom:8px">${_t("⭐ Brzi unos")}</div>${favChips()}</div>`;
   h += `<div class="summary">
       <div class="card stat click" onclick="openMonthTx('income')"><span class="muted small">${_t("Prihodi ›")} ${eye('pt')}</span><b class="pos">${amt(inc, 'pt')}</b></div>
       <div class="card stat click" onclick="openMonthTx('expense')"><span class="muted small">${_t("Troškovi ›")} ${eye('pt')}</span><b class="neg">${amt(exp, 'pt')}</b></div>
     </div>
-    <div class="card stat big click" onclick="openMonthTx()"><span class="lbl-row muted small"><span>${_t("Saldo mjeseca")} ${eye('sal')}</span><span>${_t("Unosi ›")}</span></span>${petKindSel !== 'off' ? petCard(inc, exp, sal) : `<b class="${sal >= 0 ? 'pos' : 'neg'}">${amt(sal, 'sal')}</b>`}</div>`;
+    <div class="card stat big click" onclick="openMonthTx()"><span class="lbl-row muted small"><span>${_t("Saldo mjeseca")} ${eye('sal')}</span><span>${_t("Unosi ›")}</span></span><b class="${sal >= 0 ? 'pos' : 'neg'}">${amt(sal, 'sal')}</b></div>`;
   h += renderBudgetMini(by);
   h += renderUpcoming();
   h += renderRecentTx();
@@ -3452,7 +3432,7 @@ function renderMore(){
     <div class="row-btn" onclick="chooseOwnKey()"><span>${_t("🗝️ Vlastiti Claude ključ")}</span><span class="muted">${ownKey ? _t("upisan") : _t("nije upisan")} ›</span></div>
     <div class="row-btn" onclick="chooseLang()"><span>🌐 ${LANG === 'en' ? 'Language · Jezik' : 'Jezik · Language'}</span><span class="muted">${LANG === 'en' ? 'English' : 'Hrvatski'} ›</span></div>
     <div class="row-btn" onclick="chooseTheme()"><span>${_t("🎨 Tema")}</span><span class="muted">${{ system: _t("kao na mobitelu"), light: _t("svijetla"), dark: _t("tamna") }[theme]} ›</span></div>
-    <div class="row-btn" onclick="choosePet()"><span>${_t("🐼 Financijski ljubimac")}</span><span class="muted">${{ panda: 'Joško 🐼', gljiva: 'Malcolm 🍄', off: _t("isključen") }[petKindSel] || ''} ›</span></div>
+    <div class="row-btn" onclick="choosePets()"><span>🐼🍄 Joško i Malcolm</span><span class="muted">${petsOn ? _t("uključeni") : _t("isključeni")} ›</span></div>
     <div class="row-btn" onclick="chooseXmas()"><span>${_t("🎄 Božićni ugođaj")}</span><span class="muted">${XMAS_LABEL[xmasMode]}${xmasMode === 'auto' && xmasOn() ? (' ' + _t("(sad uključen)")) : ''} ›</span></div>
     <div class="row-btn" onclick="showNewPassword()"><span>${_t("🔑 Promijeni lozinku")}</span><span class="muted">›</span></div>
     <div class="row-btn" onclick="showDiag()"><span>${_t("🔧 Dijagnostika")}</span><span class="muted">›</span></div>
