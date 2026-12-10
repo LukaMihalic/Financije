@@ -1046,7 +1046,7 @@ const SUPABASE_URL = 'https://qkeepkdoqjibuuudlchk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_CI5Ou8vMT-Rk87g45lWg_g_wXAIR9Jb';
 // =====================================================================
 
-const VERSION = 'v18.1';
+const VERSION = 'v18.2';
 const MONTHS = [_t("Siječanj"),_t("Veljača"),_t("Ožujak"),_t("Travanj"),_t("Svibanj"),_t("Lipanj"),_t("Srpanj"),_t("Kolovoz"),_t("Rujan"),_t("Listopad"),_t("Studeni"),_t("Prosinac")];
 const DAYS = [_t("Nedjelja"),_t("Ponedjeljak"),_t("Utorak"),_t("Srijeda"),_t("Četvrtak"),_t("Petak"),_t("Subota")];
 const eur = new Intl.NumberFormat(LANG === 'en' ? 'en-IE' : 'hr-HR', {style:'currency', currency:'EUR'});
@@ -1284,6 +1284,7 @@ async function startApp(){
   const akcija = new URLSearchParams(location.search).get('akcija');
   if (akcija === 'stat') go('stat');
   else if (akcija === 'novi') openNew();
+  else petGreet();
 }
 
 // ---------------- UČITAVANJE PODATAKA ----------------
@@ -2845,6 +2846,7 @@ async function changeMonth(d){
 //  sretna kad je prihod veći od troška, neutralna kad su podjednaki, tužna kad si u minusu
 // =====================================================================
 const PET_NAME = { panda: 'Joško', gljiva: 'Malcolm' };
+const PET_CATCH = { panda: 'Di si biu?', gljiva: 'De biu?' };   // njihove poštapalice
 let petKindSel = 'panda';
 try { petKindSel = localStorage.getItem('pet') || 'panda'; } catch (e) {}
 function petMood(inc, exp){
@@ -2903,7 +2905,21 @@ const PET_POKE = {
 function petPoke(el, mood){
   el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke');
   const l = PET_POKE[mood] || PET_POKE.neutral;
-  toast(`${PET_NAME[petKindSel] || ''}: ${_t(l[Math.floor(Math.random() * l.length)])}`);
+  const line = Math.random() < 0.25 ? PET_CATCH[petKindSel] : _t(l[Math.floor(Math.random() * l.length)]);
+  toast(`${PET_NAME[petKindSel] || ''}: ${line}`);
+}
+// kad se vratiš u aplikaciju nakon dužeg vremena (12 h), ljubimac poskoči i pozdravi te svojom poštapalicom
+function petGreet(){
+  if (petKindSel === 'off' || !PET_CATCH[petKindSel]) return;
+  let last = 0; try { last = +localStorage.getItem('petSeen') || 0; } catch (e) {}
+  const now = Date.now();
+  try { localStorage.setItem('petSeen', String(now)); } catch (e) {}
+  if (last && now - last < 12 * 3600e3) return;
+  setTimeout(() => {
+    const el = document.querySelector('.pet'); if (!el || tab !== 'pregled' || !$('#overlay').hidden) return;
+    el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke');
+    toast(`${PET_NAME[petKindSel]}: ${PET_CATCH[petKindSel]}`);
+  }, 1200);
 }
 function petCard(inc, exp, sal){
   const mood = petMood(inc, exp), name = PET_NAME[petKindSel] || '';
@@ -2938,7 +2954,7 @@ BRZI UNOSI: gumbi za česte troškove (kava, karta) koji se spremaju jednim dodi
 OZNAKE: npr. #ljubljana na smještaju, hrani i prijevozu – pokazuje ukupni trošak po oznaci.
 KATEGORIJE: dodavanje, uređivanje, brisanje kategorija troškova i prihoda s emoji ikonom.
 UVOZ IZVODA: CSV ili Excel izvod iz PBZ-a ili Revoluta („📂 Odaberi datoteku”); aplikacija prepozna stupce, duplikate, bankomate i nadoplate (kao prijenose), predloži kategorije i zapamti tvoje ispravke. Revolut: račun → Statements → Excel/CSV; PBZ: PBZ365 promet po računu → izvoz.
-FINANCIJSKI LJUBIMAC: panda Joško ili gljiva Malcolm na kartici „Saldo mjeseca” – sretna kad su prihodi veći od troškova, neutralna kad su podjednaki, tužna kad je korisnik u minusu; dodir je razveseli. Biranje: Postavke i ostalo → 🐼 Financijski ljubimac (Joško, Malcolm ili Bez ljubimca).
+FINANCIJSKI LJUBIMAC: panda Joško (poštapalica „Di si biu?”) ili gljiva Malcolm (poštapalica „De biu?”) na kartici „Saldo mjeseca” – sretna kad su prihodi veći od troškova, neutralna kad su podjednaki, tužna kad je korisnik u minusu; dodir je razveseli. Biranje: Postavke i ostalo → 🐼 Financijski ljubimac (Joško, Malcolm ili Bez ljubimca).
 ZAJEDNIČKI RAČUN U STATISTICI: troškovi i prihodi sa zajedničkog računa ulaze u statistiku, budžet i Pregled pola-pola – pola korisniku, pola partneru, bez obzira tko ih je upisao (u popisu unosa ispod iznosa piše „tvoj dio”).
 PARTNER: povezivanje kodom (Partner → tvoj kod pošalješ partneru ili upišeš njegov). Zajednički troškovi dijele se pola-pola i aplikacija računa tko kome duguje; „Podmirio sam” bilježi plaćanje. Privatni unosi i računi ostaju skriveni.
 POSTAVKE I OSTALO: ime, računi, kategorije, ponavljajući unosi, partner, uvoz izvoda, „⬇️ Izvoz u CSV (Excel)”, Jezik (hrvatski/engleski), Tema (kao na mobitelu/svijetla/tamna), Božićni ugođaj (snijeg, lampice; automatski od 18. 11. do 6. 1.), promjena lozinke, odjava, Dijagnostika (za rješavanje problema).
@@ -3838,7 +3854,7 @@ async function checkUpdate(){
     }
   } catch (e) {}
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { checkUpdate(); if (sb && user) sb.auth.getSession().catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { checkUpdate(); if (sb && user) { sb.auth.getSession().catch(() => {}); if (profile) petGreet(); } } });
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 for (const n of ['saveTx', 'quickAdd', 'aiSave', 'saveRec', 'settle', 'saveAcc', 'saveGoal', 'goalAdd', 'deleteTx', 'saveCat', 'saveBudget', 'saveFav'])
   if (typeof window[n] === 'function') window[n] = once(window[n]);
