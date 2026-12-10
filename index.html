@@ -86,6 +86,26 @@ label.switch input{width:22px;height:22px;margin:0;flex:none}
 .seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;color:var(--text);cursor:pointer}
 .seg button.on{background:var(--card);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* ---------- financijski ljubimac ---------- */
+.pet-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.pet-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pet-txt .small{line-height:1.35}
+.pet{position:relative;flex:none;width:84px;height:84px;margin:-6px -4px -8px 0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pet svg{width:100%;height:100%;display:block;transform-origin:50% 90%;animation:petBob 3.2s ease-in-out infinite}
+.pet.mood-sad svg{animation-duration:5.5s}
+.pet.mood-happy svg{animation-duration:2.2s}
+.pet.poke svg{animation:petJump .55s ease}
+@keyframes petBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1.5deg)}}
+@keyframes petJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.06,.96)}70%{transform:translateY(0) scale(.96,1.05)}100%{transform:translateY(0) scale(1)}}
+.pet-pick{display:flex;align-items:center;gap:12px}
+.pet-rim{stroke:transparent;stroke-width:2.5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pet-rim{stroke:rgba(255,255,255,.55)}}
+:root[data-theme="dark"] .pet-rim{stroke:rgba(255,255,255,.55)}.pet-pick svg{width:44px;height:44px;flex:none}
+:root.xmas .pet::after{content:'';position:absolute;width:34px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Cpath d='M6 29C8 15 20 4 33 6c4 1 7 4 7 9-4 0-7 4-6 8l2 6z' fill='%23d62828'/%3E%3Cpath d='M20 10c5-3 10-4 13-4' stroke='%23ff6b6b' stroke-width='2' stroke-linecap='round' fill='none' opacity='.6'/%3E%3Crect x='3' y='26' width='37' height='10' rx='5' fill='%23fff' stroke='%23d9dee2'/%3E%3Ccircle cx='40' cy='15' r='5.5' fill='%23fff' stroke='%23d9dee2'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-14deg);pointer-events:none}
+:root.xmas .pet.panda::after{left:24px;top:3px}
+:root.xmas .pet.gljiva::after{left:25px;top:-6px}
+@media (prefers-reduced-motion:reduce){.pet svg,.pet.poke svg{animation:none}}
+
 /* ---------- Pitaj Claudea ---------- */
 .chat{display:flex;flex-direction:column;gap:10px;padding-bottom:92px}
 .msg-u,.msg-a,.msg-err{max-width:88%;padding:10px 14px;line-height:1.45;font-size:15px;overflow-wrap:anywhere}
@@ -836,7 +856,26 @@ const EN = {
 "Nema veze s bazom – provjeri internet i pokušaj ponovno.": "Can't reach the database – check your internet and try again.",
 "Prijava je istekla – zatvori i ponovno otvori aplikaciju.": "Your login has expired – close and reopen the app.",
 "Još spremam – pričekaj trenutak…": "Still saving – wait a moment…",
-"Iznos nije prepoznat – upiši npr. 12,50": "Amount not recognised – enter e.g. 12.50"
+"Iznos nije prepoznat – upiši npr. 12,50": "Amount not recognised – enter e.g. 12.50",
+"Super! Više zarađuješ nego trošiš.": "Great! You're earning more than you spend.",
+"Još nema unosa ovaj mjesec.": "No entries this month yet.",
+"Taman – prihodi i troškovi su podjednaki.": "Just about even – income and expenses are similar.",
+"Ovaj mjesec trošiš više nego zarađuješ.": "This month you're spending more than you earn.",
+"Bravo! 🎉": "Well done! 🎉",
+"Tako treba! 💪": "That's the way! 💪",
+"Štednja je super 🐷": "Saving is great 🐷",
+"Nastavi ovako! ✨": "Keep it up! ✨",
+"Pazi na troškove 👀": "Watch your spending 👀",
+"Još malo pa plus!": "Almost in the plus!",
+"Ni plus ni minus 🙂": "Neither plus nor minus 🙂",
+"Ajmo malo smanjiti troškove 🥺": "Let's cut back a little 🥺",
+"Bit će bolje idući mjesec 🌱": "Next month will be better 🌱",
+"Treba mi zagrljaj… i manje troškova": "I need a hug… and fewer expenses",
+"Panda": "Panda",
+"Gljiva": "Mushroom",
+"Bez ljubimca": "No pet",
+"🐼 Financijski ljubimac": "🐼 Money pet",
+"Sjedi na kartici „Saldo mjeseca”: sretan je kad zarađuješ više nego trošiš, neutralan kad je otprilike jednako, a tužan kad si u minusu. Dodirni ga!": "It sits on the “Monthly balance” card: happy when you earn more than you spend, neutral when it's about even, and sad when you're in the minus. Give it a tap!"
 };
 </script>
 <script>
@@ -1004,7 +1043,7 @@ const SUPABASE_URL = 'https://qkeepkdoqjibuuudlchk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_CI5Ou8vMT-Rk87g45lWg_g_wXAIR9Jb';
 // =====================================================================
 
-const VERSION = 'v17.4';
+const VERSION = 'v18';
 const MONTHS = [_t("Siječanj"),_t("Veljača"),_t("Ožujak"),_t("Travanj"),_t("Svibanj"),_t("Lipanj"),_t("Srpanj"),_t("Kolovoz"),_t("Rujan"),_t("Listopad"),_t("Studeni"),_t("Prosinac")];
 const DAYS = [_t("Nedjelja"),_t("Ponedjeljak"),_t("Utorak"),_t("Srijeda"),_t("Četvrtak"),_t("Petak"),_t("Subota")];
 const eur = new Intl.NumberFormat(LANG === 'en' ? 'en-IE' : 'hr-HR', {style:'currency', currency:'EUR'});
@@ -2799,6 +2838,82 @@ async function changeMonth(d){
   await loadMonth(); render();
 }
 // =====================================================================
+//  FINANCIJSKI LJUBIMAC – panda ili gljiva na kartici "Saldo mjeseca":
+//  sretna kad je prihod veći od troška, neutralna kad su podjednaki, tužna kad si u minusu
+// =====================================================================
+let petKindSel = 'panda';
+try { petKindSel = localStorage.getItem('pet') || 'panda'; } catch (e) {}
+function petMood(inc, exp){
+  if (!inc && !exp) return 'neutral';
+  const sal = inc - exp, band = Math.max(10, 0.05 * Math.max(inc, exp));
+  return sal > band ? 'happy' : sal < -band ? 'sad' : 'neutral';
+}
+function petSvg(kind, mood){
+  const D = kind === 'gljiva' ? '#4a3527' : '#23262b';
+  const sparkle = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#facc15"/>`;
+  const extra = mood === 'happy' ? sparkle(4, 2, 1.1) + sparkle(96, -6, .8) + sparkle(100, 30, .6)
+    : mood === 'sad' ? `<g transform="translate(50 -6)"><path d="M-6 9v6M1 10v7M8 9v6" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="1" cy="3" rx="15" ry="6" fill="#94a3b8"/><circle cx="-4" cy="0" r="6.5" fill="#94a3b8"/><circle cx="5" cy="-1" r="7.5" fill="#94a3b8"/></g>` : '';
+  // oči, usta, rumenilo i suza – iste za oba lika, samo na drugom mjestu
+  const face = (ex1, ex2, ey, my, onDark) => {
+    const eyeC = onDark ? '#fff' : D;
+    const eyes = mood === 'happy'
+      ? `<path d="M${ex1 - 5} ${ey + 1}q5-6 10 0M${ex2 - 5} ${ey + 1}q5-6 10 0" stroke="${eyeC}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+      : mood === 'sad'
+        ? `<circle cx="${ex1}" cy="${ey + 2}" r="3.6" fill="${eyeC}"/><circle cx="${ex2}" cy="${ey + 2}" r="3.6" fill="${eyeC}"/>${onDark ? `<circle cx="${ex1}" cy="${ey + 3}" r="1.7" fill="${D}"/><circle cx="${ex2}" cy="${ey + 3}" r="1.7" fill="${D}"/>` : ''}
+           <path d="M${ex1 - 6} ${ey - 4}l8-3M${ex2 + 6} ${ey - 4}l-8-3" stroke="${onDark ? '#fbfbf8' : D}" stroke-width="2" stroke-linecap="round" opacity="${onDark ? 0 : 1}"/>`
+        : `<circle cx="${ex1}" cy="${ey}" r="4" fill="${eyeC}"/><circle cx="${ex2}" cy="${ey}" r="4" fill="${eyeC}"/>${onDark ? `<circle cx="${ex1 + .6}" cy="${ey + .4}" r="2" fill="${D}"/><circle cx="${ex2 + .6}" cy="${ey + .4}" r="2" fill="${D}"/>` : `<circle cx="${ex1 + 1.2}" cy="${ey - 1.2}" r="1.2" fill="#fff"/><circle cx="${ex2 + 1.2}" cy="${ey - 1.2}" r="1.2" fill="#fff"/>`}`;
+    const mouth = mood === 'happy' ? `<path d="M43 ${my - 1}q7 10 14 0z" fill="#e86a7a" stroke="${D}" stroke-width="2.2" stroke-linejoin="round"/>`
+      : mood === 'sad' ? `<path d="M43 ${my + 4}q7-7 14 0" stroke="${D}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+      : `<path d="M44.5 ${my + 1}h11" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/>`;
+    const blush = mood !== 'sad' ? `<ellipse cx="${ex1 - 9}" cy="${my - 2}" rx="5" ry="3.4" fill="#f9a8b8" opacity="${mood === 'happy' ? .85 : .45}"/><ellipse cx="${ex2 + 9}" cy="${my - 2}" rx="5" ry="3.4" fill="#f9a8b8" opacity="${mood === 'happy' ? .85 : .45}"/>` : '';
+    const tear = mood === 'sad' ? `<path d="M${ex2 + 3} ${ey + 7}q-3.5 6.5 0 8.5q3.5-2 0-8.5z" fill="#60a5fa"/>` : '';
+    return eyes + mouth + blush + tear;
+  };
+  let body;
+  if (kind === 'gljiva') {
+    const cap = mood === 'sad' ? '#b0736a' : mood === 'neutral' ? '#dc5a43' : '#e8503a';
+    body = `<rect x="27" y="47" width="46" height="45" rx="20" fill="#f7ead6" stroke="${D}" stroke-width="2.5"/>
+      <path d="M8 52C8 22 28 8 50 8s42 14 42 44c0 6-6 8-12 6-16-4-44-4-60 0-6 2-12 0-12-6z" fill="${cap}" stroke="${D}" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="29" cy="30" r="6" fill="#fff6ea"/><circle cx="55" cy="19" r="5" fill="#fff6ea"/><circle cx="74" cy="36" r="7" fill="#fff6ea"/><circle cx="45" cy="40" r="3.5" fill="#fff6ea"/><circle cx="16" cy="45" r="3" fill="#fff6ea"/>
+      ${face(41, 59, 69, 79, false)}`;
+  } else {
+    body = `<circle class="pet-rim" cx="21" cy="25" r="13" fill="${D}"/><circle class="pet-rim" cx="79" cy="25" r="13" fill="${D}"/>
+      <ellipse cx="50" cy="56" rx="38" ry="35" fill="#fbfbf8" stroke="${D}" stroke-width="2.5"/>
+      <ellipse cx="34" cy="51" rx="10" ry="13" transform="rotate(${mood === 'sad' ? -40 : -28} 34 51)" fill="${D}"/>
+      <ellipse cx="66" cy="51" rx="10" ry="13" transform="rotate(${mood === 'sad' ? 40 : 28} 66 51)" fill="${D}"/>
+      ${face(35, 65, 50, 70, true)}
+      <ellipse cx="50" cy="62" rx="5.2" ry="3.6" fill="${D}"/>`;
+  }
+  return `<svg viewBox="-6 -16 112 118" aria-hidden="true">${extra}${body}</svg>`;
+}
+const PET_SAY = {
+  happy: () => _t("Super! Više zarađuješ nego trošiš."),
+  neutral: (inc, exp) => !inc && !exp ? _t("Još nema unosa ovaj mjesec.") : _t("Taman – prihodi i troškovi su podjednaki."),
+  sad: () => _t("Ovaj mjesec trošiš više nego zarađuješ."),
+};
+const PET_POKE = {
+  happy: ["Bravo! 🎉", "Tako treba! 💪", "Štednja je super 🐷", "Nastavi ovako! ✨"],
+  neutral: ["Pazi na troškove 👀", "Još malo pa plus!", "Ni plus ni minus 🙂"],
+  sad: ["Ajmo malo smanjiti troškove 🥺", "Bit će bolje idući mjesec 🌱", "Treba mi zagrljaj… i manje troškova"],
+};
+function petPoke(el, mood){
+  el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke');
+  const l = PET_POKE[mood] || PET_POKE.neutral;
+  toast(_t(l[Math.floor(Math.random() * l.length)]));
+}
+function petCard(inc, exp, sal){
+  const mood = petMood(inc, exp), name = petKindSel === 'gljiva' ? _t("Gljiva") : _t("Panda");
+  return `<div class="pet-row"><div class="pet-txt"><b class="${sal >= 0 ? 'pos' : 'neg'}">${amt(sal, 'sal')}</b><span class="muted small">${PET_SAY[mood](inc, exp)}</span></div>
+    <button class="pet ${petKindSel} mood-${mood}" onclick="event.stopPropagation();petPoke(this,'${mood}')" aria-label="${name}">${petSvg(petKindSel, mood)}</button></div>`;
+}
+function choosePet(){
+  const opt = (k, label) => `<button class="btn ${petKindSel === k ? 'primary' : ''}" onclick="setPet('${k}')"><span class="pet-pick">${k === 'off' ? '<span style="font-size:30px;width:44px;text-align:center">🚫</span>' : petSvg(k, 'happy')}<span>${label}</span></span></button>`;
+  openSheet(`<h2>${_t("🐼 Financijski ljubimac")}</h2>
+    <p class="muted small">${_t("Sjedi na kartici „Saldo mjeseca”: sretan je kad zarađuješ više nego trošiš, neutralan kad je otprilike jednako, a tužan kad si u minusu. Dodirni ga!")}</p>
+    ${opt('panda', _t("Panda"))}${opt('gljiva', _t("Gljiva"))}${opt('off', _t("Bez ljubimca"))}`);
+}
+function setPet(k){ petKindSel = k; try { localStorage.setItem('pet', k); } catch (e) {} closeSheet(); render(); }
+// =====================================================================
 //  PITAJ CLAUDEA – pitanja o financijama i o aplikaciji
 //  Poruke idu preko funkcije "procitaj-racun" (mode: chat). Alate (zbrajanje i popis unosa)
 //  izvršava aplikacija ovdje, s pravima prijavljenog korisnika, pa Claude računa s točnim brojkama.
@@ -2819,6 +2934,7 @@ BRZI UNOSI: gumbi za česte troškove (kava, karta) koji se spremaju jednim dodi
 OZNAKE: npr. #ljubljana na smještaju, hrani i prijevozu – pokazuje ukupni trošak po oznaci.
 KATEGORIJE: dodavanje, uređivanje, brisanje kategorija troškova i prihoda s emoji ikonom.
 UVOZ IZVODA: CSV ili Excel izvod iz PBZ-a ili Revoluta („📂 Odaberi datoteku”); aplikacija prepozna stupce, duplikate, bankomate i nadoplate (kao prijenose), predloži kategorije i zapamti tvoje ispravke. Revolut: račun → Statements → Excel/CSV; PBZ: PBZ365 promet po računu → izvoz.
+FINANCIJSKI LJUBIMAC: panda ili gljiva na kartici „Saldo mjeseca” – sretna kad su prihodi veći od troškova, neutralna kad su podjednaki, tužna kad je korisnik u minusu; dodir je razveseli. Biranje: Postavke i ostalo → 🐼 Financijski ljubimac (Panda, Gljiva ili Bez ljubimca).
 ZAJEDNIČKI RAČUN U STATISTICI: troškovi i prihodi sa zajedničkog računa ulaze u statistiku, budžet i Pregled pola-pola – pola korisniku, pola partneru, bez obzira tko ih je upisao (u popisu unosa ispod iznosa piše „tvoj dio”).
 PARTNER: povezivanje kodom (Partner → tvoj kod pošalješ partneru ili upišeš njegov). Zajednički troškovi dijele se pola-pola i aplikacija računa tko kome duguje; „Podmirio sam” bilježi plaćanje. Privatni unosi i računi ostaju skriveni.
 POSTAVKE I OSTALO: ime, računi, kategorije, ponavljajući unosi, partner, uvoz izvoda, „⬇️ Izvoz u CSV (Excel)”, Jezik (hrvatski/engleski), Tema (kao na mobitelu/svijetla/tamna), Božićni ugođaj (snijeg, lampice; automatski od 18. 11. do 6. 1.), promjena lozinke, odjava, Dijagnostika (za rješavanje problema).
@@ -3157,7 +3273,7 @@ function renderPregled(){
       <div class="card stat click" onclick="openMonthTx('income')"><span class="muted small">${_t("Prihodi ›")} ${eye('pt')}</span><b class="pos">${amt(inc, 'pt')}</b></div>
       <div class="card stat click" onclick="openMonthTx('expense')"><span class="muted small">${_t("Troškovi ›")} ${eye('pt')}</span><b class="neg">${amt(exp, 'pt')}</b></div>
     </div>
-    <div class="card stat big click" onclick="openMonthTx()"><span class="lbl-row muted small"><span>${_t("Saldo mjeseca")} ${eye('sal')}</span><span>${_t("Unosi ›")}</span></span><b class="${sal >= 0 ? 'pos' : 'neg'}">${amt(sal, 'sal')}</b></div>`;
+    <div class="card stat big click" onclick="openMonthTx()"><span class="lbl-row muted small"><span>${_t("Saldo mjeseca")} ${eye('sal')}</span><span>${_t("Unosi ›")}</span></span>${petKindSel !== 'off' ? petCard(inc, exp, sal) : `<b class="${sal >= 0 ? 'pos' : 'neg'}">${amt(sal, 'sal')}</b>`}</div>`;
   h += renderBudgetMini(by);
   h += renderUpcoming();
   h += renderRecentTx();
@@ -3316,6 +3432,7 @@ function renderMore(){
     <div class="row-btn" onclick="chooseOwnKey()"><span>${_t("🗝️ Vlastiti Claude ključ")}</span><span class="muted">${ownKey ? _t("upisan") : _t("nije upisan")} ›</span></div>
     <div class="row-btn" onclick="chooseLang()"><span>🌐 ${LANG === 'en' ? 'Language · Jezik' : 'Jezik · Language'}</span><span class="muted">${LANG === 'en' ? 'English' : 'Hrvatski'} ›</span></div>
     <div class="row-btn" onclick="chooseTheme()"><span>${_t("🎨 Tema")}</span><span class="muted">${{ system: _t("kao na mobitelu"), light: _t("svijetla"), dark: _t("tamna") }[theme]} ›</span></div>
+    <div class="row-btn" onclick="choosePet()"><span>${_t("🐼 Financijski ljubimac")}</span><span class="muted">${{ panda: _t("Panda"), gljiva: _t("Gljiva"), off: _t("isključen") }[petKindSel] || ''} ›</span></div>
     <div class="row-btn" onclick="chooseXmas()"><span>${_t("🎄 Božićni ugođaj")}</span><span class="muted">${XMAS_LABEL[xmasMode]}${xmasMode === 'auto' && xmasOn() ? (' ' + _t("(sad uključen)")) : ''} ›</span></div>
     <div class="row-btn" onclick="showNewPassword()"><span>${_t("🔑 Promijeni lozinku")}</span><span class="muted">›</span></div>
     <div class="row-btn" onclick="showDiag()"><span>${_t("🔧 Dijagnostika")}</span><span class="muted">›</span></div>
