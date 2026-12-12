@@ -116,6 +116,12 @@ label.switch input{width:22px;height:22px;margin:0;flex:none}
 :root.xmas .pp-hat{display:block}
 .pp-hat-m{left:22%;top:-16%;width:30%;height:26%;transform:rotate(-10deg)}
 .pp-hat-p{left:66%;top:12%;width:22%;height:19%;transform:rotate(16deg)}
+:root.ny .pp-hat,:root.bday .pp-hat{display:block;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M20 5L34 40H6Z' fill='%23facc15' stroke='%23b45309' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15 19h10M11.5 28h17M9 35.5h22' stroke='%23ec4899' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='5' r='4.5' fill='%2360a5fa' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E")}
+:root.easter .pp-hat{display:block;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 46'%3E%3Cg transform='rotate%28-14 13 30%29'%3E%3Cellipse cx='13' cy='17' rx='6.5' ry='16' fill='%23fff' stroke='%239ca3af' stroke-width='1.5'/%3E%3Cellipse cx='13' cy='18' rx='3.2' ry='11' fill='%23f9a8d4'/%3E%3C/g%3E%3Cg transform='rotate%2814 31 30%29'%3E%3Cellipse cx='31' cy='17' rx='6.5' ry='16' fill='%23fff' stroke='%239ca3af' stroke-width='1.5'/%3E%3Cellipse cx='31' cy='18' rx='3.2' ry='11' fill='%23f9a8d4'/%3E%3C/g%3E%3Cpath d='M4 42Q22 30 40 42' stroke='%23f472b6' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root.ny .pp-hat-m,:root.bday .pp-hat-m{left:31%;top:-22%;width:16%;height:24%;transform:rotate(-6deg)}
+:root.ny .pp-hat-p,:root.bday .pp-hat-p{left:70%;top:4%;width:12%;height:18%;transform:rotate(14deg)}
+:root.easter .pp-hat-m{left:24%;top:-27%;width:26%;height:30%;transform:rotate(-6deg)}
+:root.easter .pp-hat-p{left:66%;top:1%;width:20%;height:22%;transform:rotate(12deg)}
 @media (prefers-reduced-motion:reduce){.pp-pets,.pp-pets.poke,.pp-star,.pp-heart,.pp-tear,.bubble.pop{animation:none}.pp-heart{display:none}}
 
 /* ---------- Pitaj Claudea ---------- */
@@ -165,16 +171,24 @@ body{background:var(--bg)}
 :root.xmas[data-theme="dark"]{--acc:#4ade80;--onacc:#052e16;--acc2:#14532d}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 #garland{display:none;position:absolute;left:8px;right:8px;top:100%;margin-top:-6px;height:30px;pointer-events:none;color:var(--muted)}
-:root.xmas #garland{display:block}
+:root.xmas #garland,:root.ny #garland,:root.easter #garland,:root.bday #garland{display:block}
 #garland svg{display:block;overflow:visible}
 .bulb{animation:twinkle 2.6s ease-in-out infinite;filter:drop-shadow(0 0 3px currentColor)}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
-:root.xmas #app{padding-top:18px}
+:root.xmas #app,:root.ny #app,:root.easter #app,:root.bday #app{padding-top:18px}
+.egg,.flag{animation:eggSwing 3s ease-in-out infinite}
+@keyframes eggSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 :root.xmas #fab::after{content:'';position:absolute;left:11px;top:-17px;width:40px;height:33px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Cpath d='M6 29C8 15 20 4 33 6c4 1 7 4 7 9-4 0-7 4-6 8l2 6z' fill='%23d62828'/%3E%3Cpath d='M20 10c5-3 10-4 13-4' stroke='%23ff6b6b' stroke-width='2' stroke-linecap='round' fill='none' opacity='.6'/%3E%3Crect x='3' y='26' width='37' height='10' rx='5' fill='%23fff' stroke='%23d9dee2'/%3E%3Ccircle cx='40' cy='15' r='5.5' fill='%23fff' stroke='%23d9dee2'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-5deg);pointer-events:none}
+:root.ny #fab::after,:root.bday #fab::after{content:'';position:absolute;left:17px;top:-27px;width:28px;height:31px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M20 5L34 40H6Z' fill='%23facc15' stroke='%23b45309' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15 19h10M11.5 28h17M9 35.5h22' stroke='%23ec4899' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='5' r='4.5' fill='%2360a5fa' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(8deg);pointer-events:none}
+:root.easter #fab::after{content:'';position:absolute;left:8px;top:-31px;width:46px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 46'%3E%3Cg transform='rotate%28-14 13 30%29'%3E%3Cellipse cx='13' cy='17' rx='6.5' ry='16' fill='%23fff' stroke='%239ca3af' stroke-width='1.5'/%3E%3Cellipse cx='13' cy='18' rx='3.2' ry='11' fill='%23f9a8d4'/%3E%3C/g%3E%3Cg transform='rotate%2814 31 30%29'%3E%3Cellipse cx='31' cy='17' rx='6.5' ry='16' fill='%23fff' stroke='%239ca3af' stroke-width='1.5'/%3E%3Cellipse cx='31' cy='18' rx='3.2' ry='11' fill='%23f9a8d4'/%3E%3C/g%3E%3Cpath d='M4 42Q22 30 40 42' stroke='%23f472b6' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;transform:none;pointer-events:none}
+.xmas-card.ny-card{background:radial-gradient(circle at 30% 35%,rgba(250,204,21,.4) 0 1.4px,transparent 1.9px) 0 0/31px 27px,radial-gradient(circle at 70% 75%,rgba(255,255,255,.22) 0 1px,transparent 1.5px) 0 0/23px 21px,linear-gradient(135deg,#1e1b4b,#4c1d95) #1e1b4b}
+.xmas-card.easter-card{background:radial-gradient(circle at 30% 35%,rgba(255,255,255,.3) 0 1.4px,transparent 1.9px) 0 0/31px 27px,linear-gradient(135deg,#4d8f5f,#b5658f) #4d8f5f}
+.xmas-card.bday-card{background:radial-gradient(circle at 30% 35%,rgba(253,224,71,.55) 0 1.6px,transparent 2.1px) 0 0/29px 25px,radial-gradient(circle at 70% 75%,rgba(255,255,255,.35) 0 1.2px,transparent 1.7px) 0 0/23px 21px,linear-gradient(135deg,#7c3aed,#db2777) #7c3aed}
 .xmas-card{display:flex;align-items:center;gap:14px;color:#fff;background:radial-gradient(circle at 30% 35%,rgba(255,255,255,.22) 0 1.4px,transparent 1.9px) 0 0/31px 27px,radial-gradient(circle at 70% 75%,rgba(255,255,255,.14) 0 1px,transparent 1.5px) 0 0/23px 21px,linear-gradient(135deg,#14532d,#1d7a46) #14532d;box-shadow:none}
 .xmas-card .xc-ic{font-size:34px;line-height:1;flex:none}
 .xmas-card b{display:block;font-size:17px}.xmas-card span{display:block;font-size:13px;opacity:.88;margin-top:2px}
-@media (prefers-reduced-motion:reduce){.bulb{animation:none}}
+@media (prefers-reduced-motion:reduce){.bulb,.egg,.flag{animation:none}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--sx:#5f6866}}
 :root[data-theme="dark"]{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--sx:#5f6866}
 .seg-sm button{padding:7px 4px;font-size:14px}
@@ -861,7 +875,7 @@ const EN = {
 "Ključ uklonjen": "Key removed",
 "Za više pitanja možeš upisati vlastiti Claude ključ – tada plaćaš svoj kredit.": "For more questions you can enter your own Claude key – then your own credit is used.",
 "upisan": "added",
-"nije upisan": "not added",
+"nije upisan": "not set",
 "Potrošeno je dnevno ograničenje od 15 pitanja.": "You've used today's limit of 15 questions.",
 "tvoj dio": "your share",
 "Nema veze s bazom – provjeri internet i pokušaj ponovno.": "Can't reach the database – check your internet and try again.",
@@ -876,7 +890,32 @@ const EN = {
 "✅ Uključeni": "✅ On",
 "🚫 Isključeni": "🚫 Off",
 "uključeni": "on",
-"isključeni": "off"
+"isključeni": "off",
+"🎉 Blagdanski ugođaji": "🎉 Holiday themes",
+"🎄 Božić": "🎄 Christmas",
+"🎆 Nova godina": "🎆 New Year",
+"🐣 Uskrs": "🐣 Easter",
+"Automatski": "Automatic",
+"Uključen": "On",
+"Isključen": "Off",
+"Snijeg, lampice i Djedova kapa. Automatski od 18. 11. do Sveta tri kralja.": "Snow, string lights and a Santa hat. Automatic from 18 Nov to Epiphany.",
+"Vatromet, zlatne lampice i šeširići. Automatski 1. 1.": "Fireworks, golden lights and party hats. Automatic on 1 Jan.",
+"Cvjetne latice, pisanice i zečje uši. Automatski dva tjedna prije Uskrsa do Uskrsnog ponedjeljka.": "Blossom petals, painted eggs and bunny ears. Automatic from two weeks before Easter to Easter Monday.",
+"Na mobitelu je uključeno smanjenje animacija, pa ništa ne pada po ekranu (ukrasi ostaju).": "Reduce motion is on on your phone, so nothing falls across the screen (the decorations stay).",
+"🎂 Rođendan": "🎂 Birthday",
+"Datum rođenja": "Date of birth",
+"Ukloni": "Remove",
+"Odaberi datum": "Choose a date",
+"Upiši datum rođenja i aplikacija će ti na rođendan čestitati, uz konfete. Datum ostaje samo na ovom mobitelu.": "Enter your date of birth and the app will wish you a happy birthday – with confetti. The date stays on this phone only.",
+"Sretan rođendan": "Happy birthday",
+"Uživaj u svom danu! 🎉": "Enjoy your day! 🎉",
+"Sretan Uskrs!": "Happy Easter!",
+"Sretan Uskrsni ponedjeljak!": "Happy Easter Monday!",
+"Uživaj u blagdanima. 🌷": "Enjoy the holidays. 🌷",
+"do Uskrsa": "until Easter",
+"Vrijeme je za pisanice! 🥚": "Time to paint some eggs! 🥚",
+"Sretan rođendan! 🎂": "Happy birthday! 🎂",
+"Sretan rođendan! 🎉": "Happy birthday! 🎉"
 };
 </script>
 <script>
@@ -924,18 +963,46 @@ function chooseTheme(){
 }
 function setTheme(t){ theme = t; try { localStorage.setItem('theme', t); } catch (e) {} applyTheme(t); applyXmas(); closeSheet(); render(); }
 
-// ---------- božićni ugođaj: snijeg, lampice, kapa na gumbu + ----------
-// automatski od 18. studenog do Sveta tri kralja (6. 1.), ili ručno uključen/isključen
+// ---------- blagdanski ugođaji: Božić, Nova godina, Uskrs (+ rođendan) ----------
+// Božić: automatski od 18. 11. do Sveta tri kralja (6. 1.) – snijeg, lampice, Djedova kapa
+// Nova godina: automatski 1. 1. – vatromet, zlatne lampice, šeširići za zabavu
+// Uskrs: automatski dva tjedna prije Uskrsa do Uskrsnog ponedjeljka – cvjetne latice, pisanice, zečje uši
+// Rođendan: na dan rođenja – konfete, zastavice, čestitka
 let xmasMode = 'auto';
-try { xmasMode = localStorage.getItem('xmas') || 'auto'; } catch (e) {}
+const seasonMode = { xmas: 'auto', ny: 'auto', easter: 'auto' };
+try { xmasMode = seasonMode.xmas = localStorage.getItem('xmas') || 'auto'; seasonMode.ny = localStorage.getItem('nymode') || 'auto'; seasonMode.easter = localStorage.getItem('eastermode') || 'auto'; } catch (e) {}
+let bday = '';
+try { bday = localStorage.getItem('bday') || ''; } catch (e) {}
+const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 function xmasOn(){
   if (xmasMode === 'on') return true;
   if (xmasMode === 'off') return false;
-  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const now = today0();
   return now >= new Date(now.getFullYear(), 10, 18) || (now.getMonth() === 0 && now.getDate() <= 6);
 }
+function nyOn(){
+  if (seasonMode.ny !== 'auto') return seasonMode.ny === 'on';
+  const now = new Date(); return now.getMonth() === 0 && now.getDate() === 1;
+}
+// datum Uskrsa (gregorijanski kalendar, Meeus/Jones/Butcher)
+function easterDate(y){
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+}
+function easterOn(){
+  if (seasonMode.easter !== 'auto') return seasonMode.easter === 'on';
+  const now = today0(), e = easterDate(now.getFullYear());
+  return now >= new Date(e.getFullYear(), e.getMonth(), e.getDate() - 14) && now <= new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1);
+}
+const season = () => nyOn() ? 'ny' : xmasOn() ? 'xmas' : easterOn() ? 'easter' : null;
+function bdayToday(){ if (!/^\d{4}-\d{2}-\d{2}$/.test(bday)) return false; const n = new Date(); return +bday.slice(5, 7) === n.getMonth() + 1 && +bday.slice(8, 10) === n.getDate(); }
+const bdayAge = () => /^\d{4}/.test(bday) && +bday.slice(0, 4) > 1900 ? new Date().getFullYear() - +bday.slice(0, 4) : 0;
+const ordEn = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
 const isDarkNow = () => theme === 'dark' || (theme !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
 const reducedMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ----- čestice preko ekrana: snijeg, latice ili vatromet (~30 sličica u sekundi) -----
 let snow = null;
 function snowSprite(dark){
   const c = document.createElement('canvas'); c.width = c.height = 32;
@@ -944,88 +1011,205 @@ function snowSprite(dark){
   else { g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.18, 'rgba(214,227,240,1)'); g.addColorStop(.42, 'rgba(160,186,212,.75)'); g.addColorStop(1, 'rgba(160,186,212,0)'); }
   x.fillStyle = g; x.fillRect(0, 0, 32, 32); return c;
 }
+function petalSprite(col, edge){
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const x = c.getContext('2d'); x.translate(16, 16);
+  for (let i = 0; i < 5; i++) { x.rotate(Math.PI * 2 / 5); x.beginPath(); x.ellipse(0, -7.5, 4.6, 7.5, 0, 0, Math.PI * 2); x.fillStyle = col; x.fill(); x.lineWidth = 1; x.strokeStyle = edge; x.stroke(); }
+  x.beginPath(); x.arc(0, 0, 3.4, 0, Math.PI * 2); x.fillStyle = '#facc15'; x.fill();
+  return c;
+}
+const FW_COLS = ['#facc15', '#f472b6', '#60a5fa', '#34d399', '#fb923c', '#c084fc', '#f87171'];
 function sizeSnow(){
   if (!snow) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
   snow.W = W; snow.H = H; snow.cv.width = W * dpr; snow.cv.height = H * dpr; snow.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const n = Math.round(Math.min(90, Math.max(30, W * H / 7000)));
-  snow.flakes = Array.from({ length: n }, () => newFlake(W, H, true));
+  const n = snow.mode === 'petals' ? Math.round(Math.min(40, Math.max(16, W * H / 16000))) : Math.round(Math.min(90, Math.max(30, W * H / 7000)));
+  snow.flakes = snow.mode === 'fireworks' ? [] : Array.from({ length: n }, () => newFlake(W, H, true));
+  snow.parts = []; snow.next = .3;
 }
 function newFlake(W, H, anywhere){
-  const r = 1.2 + Math.random() * Math.random() * 3.2;
-  return { x: Math.random() * W, y: anywhere ? Math.random() * H : -10 - Math.random() * 40, r, vy: 14 + r * 13 + Math.random() * 10,
-    sw: 6 + Math.random() * 18, ph: Math.random() * 6.28, fr: .4 + Math.random() * .9, o: .55 + Math.random() * .45 };
+  const p = snow && snow.mode === 'petals';
+  const r = p ? 2.6 + Math.random() * 2.6 : 1.2 + Math.random() * Math.random() * 3.2;
+  return { x: Math.random() * W, y: anywhere ? Math.random() * H : -10 - Math.random() * 40, r, vy: p ? 16 + Math.random() * 18 : 14 + r * 13 + Math.random() * 10,
+    sw: p ? 14 + Math.random() * 22 : 6 + Math.random() * 18, ph: Math.random() * 6.28, fr: .4 + Math.random() * .9, o: p ? .85 : .55 + Math.random() * .45,
+    rot: Math.random() * 6.28, vr: (Math.random() - .5) * 2, s: Math.floor(Math.random() * 3) };
+}
+function fwBurst(){
+  const { W, H } = snow, x = W * (.15 + Math.random() * .7), y = H * (.1 + Math.random() * .35);
+  const c1 = FW_COLS[Math.floor(Math.random() * FW_COLS.length)], c2 = FW_COLS[Math.floor(Math.random() * FW_COLS.length)], n = 42;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + Math.random() * .2, v = 60 + Math.random() * 95;
+    snow.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.1 + Math.random() * .7, r: 1.5 + Math.random() * 1.3, c: Math.random() < .75 ? c1 : c2 });
+  }
 }
 function snowTick(t){
   snow.raf = requestAnimationFrame(snowTick);
   if (t - snow.last < 30) return;               // ~30 sličica u sekundi štedi bateriju
   const dt = Math.min((t - (snow.last || t)) / 1000, .1); snow.last = t;
-  const { ctx, W, H, sprite } = snow; ctx.clearRect(0, 0, W, H);
-  for (const f of snow.flakes) {
-    f.y += f.vy * dt; f.ph += f.fr * dt;
-    if (f.y - f.r * 2 > H) Object.assign(f, newFlake(W, H, false));
-    ctx.globalAlpha = f.o; ctx.drawImage(sprite, f.x + Math.sin(f.ph) * f.sw - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
+  const { ctx, W, H } = snow; ctx.clearRect(0, 0, W, H);
+  if (snow.mode === 'fireworks') {
+    snow.next -= dt; if (snow.next <= 0) { snow.next = .8 + Math.random() * 1.1; fwBurst(); }
+    ctx.globalCompositeOperation = snow.dark ? 'lighter' : 'source-over';
+    for (let i = snow.parts.length - 1; i >= 0; i--) {
+      const p = snow.parts[i]; p.life -= dt; if (p.life <= 0) { snow.parts.splice(i, 1); continue; }
+      p.vx *= .985; p.vy = p.vy * .985 + 70 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.globalAlpha = Math.min(1, p.life / .5); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    return;
   }
+  for (const f of snow.flakes) {
+    f.y += f.vy * dt; f.ph += f.fr * dt; f.rot += f.vr * dt;
+    if (f.y - f.r * 2 > H) Object.assign(f, newFlake(W, H, false));
+    ctx.globalAlpha = f.o;
+    const x = f.x + Math.sin(f.ph) * f.sw;
+    if (snow.mode === 'petals') { ctx.save(); ctx.translate(x, f.y); ctx.rotate(f.rot); ctx.drawImage(snow.sprites[f.s], -f.r * 2, -f.r * 2, f.r * 4, f.r * 4); ctx.restore(); }
+    else ctx.drawImage(snow.sprite, x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
+  }
+  ctx.globalAlpha = 1;
 }
-function startSnow(){
+function startSnow(mode){
+  mode = mode || 'snow';
   if (reducedMotion()) return stopSnow();
   if (!snow) {
     const cv = document.createElement('canvas'); cv.id = 'snow'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-    snow = { cv, ctx: cv.getContext('2d'), raf: 0, last: 0, flakes: [] };
+    snow = { cv, ctx: cv.getContext('2d'), raf: 0, last: 0, flakes: [], parts: [], mode };
     addEventListener('resize', () => { if (snow.raf) sizeSnow(); });
   }
-  snow.sprite = snowSprite(isDarkNow());
+  const changed = snow.mode !== mode; snow.mode = mode; snow.dark = isDarkNow();
+  snow.sprite = snowSprite(snow.dark);
+  snow.sprites = [petalSprite('#fbcfe8', '#f472b6'), petalSprite(snow.dark ? '#ffffff' : '#fef3c7', snow.dark ? '#e5e7eb' : '#f59e0b'), petalSprite('#e9d5ff', '#a855f7')];
   snow.cv.hidden = false;
+  if (changed && snow.raf) sizeSnow();
   if (!snow.raf) { sizeSnow(); snow.last = 0; snow.raf = requestAnimationFrame(snowTick); }
 }
 function stopSnow(){ if (!snow) return; cancelAnimationFrame(snow.raf); snow.raf = 0; snow.cv.hidden = true; }
+// rođendanske konfete: kratki pljusak (oko 7 sekundi) kad otvoriš aplikaciju na rođendan
+function confetti(){
+  if (reducedMotion() || document.getElementById('confetti')) return;
+  const cv = document.createElement('canvas'); cv.id = 'confetti'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, ctx = cv.getContext('2d');
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const P = Array.from({ length: 140 }, () => ({ x: Math.random() * W, y: -20 - Math.random() * H * .8, w: 5 + Math.random() * 5, h: 8 + Math.random() * 6,
+    vy: 90 + Math.random() * 120, vx: (Math.random() - .5) * 40, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 8, c: FW_COLS[Math.floor(Math.random() * FW_COLS.length)] }));
+  let last = 0, t0 = 0;
+  const tick = t => {
+    if (!t0) t0 = last = t; const dt = Math.min((t - last) / 1000, .05); last = t;
+    ctx.clearRect(0, 0, W, H);
+    const fade = Math.max(0, Math.min(1, (7.5 - (t - t0) / 1000) / 1.5));
+    for (const p of P) { p.y += p.vy * dt; p.x += p.vx * dt + Math.sin(p.rot) * .6; p.rot += p.vr * dt;
+      ctx.save(); ctx.globalAlpha = fade; ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.rot))); ctx.restore(); }
+    if (fade > 0) requestAnimationFrame(tick); else cv.remove();
+  };
+  requestAnimationFrame(tick);
+}
+function maybeBdayConfetti(){
+  if (!bdayToday()) return;
+  const key = String(new Date().getFullYear());
+  let seen = ''; try { seen = localStorage.getItem('bdayShown') || ''; } catch (e) {}
+  if (seen === key) return;
+  try { localStorage.setItem('bdayShown', key); } catch (e) {}
+  setTimeout(confetti, 600);
+}
+
+// ----- ukras ispod naslova: lampice (Božić), zlatne lampice (Nova godina), pisanice (Uskrs), zastavice (rođendan) -----
+const garlandKind = () => season() || (bdayToday() ? 'bday' : null);
 function drawGarland(force){
   const g = document.getElementById('garland'); if (!g) return;
-  if (!xmasOn()) { g.innerHTML = ''; g.dataset.w = ''; return; }
+  const kind = garlandKind();
+  if (!kind) { g.innerHTML = ''; g.dataset.w = ''; return; }
   const w = Math.round(g.getBoundingClientRect().width);
-  if (!w || (!force && String(w) === g.dataset.w)) return;
-  g.dataset.w = w;
-  const n = Math.max(3, Math.round(w / 72)), seg = w / n, sag = 10, cols = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#f472b6'];
-  let d = 'M0 3', bulbs = '', k = 0;
+  if (!w || (!force && String(w) === g.dataset.w && g.dataset.k === kind)) return;
+  g.dataset.w = w; g.dataset.k = kind;
+  const n = Math.max(3, Math.round(w / 72)), seg = w / n, sag = 10;
+  const cols = { xmas: ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#f472b6'], ny: ['#facc15', '#f8fafc', '#fbbf24', '#cbd5e1', '#fde68a'],
+    easter: ['#f9a8d4', '#7dd3fc', '#fde047', '#86efac', '#c4b5fd'], bday: ['#f472b6', '#60a5fa', '#facc15', '#34d399', '#c084fc', '#fb923c'] }[kind];
+  let d = 'M0 3', deco = '', k = 0;
   const q = (a, b, c, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * c;
   for (let i = 0; i < n; i++) {
     const x1 = i * seg, x2 = x1 + seg, cx = x1 + seg / 2, cy = 3 + sag * 2;
     d += ` Q${cx.toFixed(1)} ${cy} ${x2.toFixed(1)} 3`;
-    for (const t of [.2, .5, .8]) {
-      const bx = q(x1, cx, x2, t), by = q(3, cy, 3, t), c = cols[k++ % cols.length];
-      bulbs += `<g class="bulb" style="color:${c};animation-delay:-${(Math.random() * 2.6).toFixed(2)}s"><rect x="${(bx - 1.7).toFixed(1)}" y="${by.toFixed(1)}" width="3.4" height="3.2" rx=".7" fill="#4b5563"/><ellipse cx="${bx.toFixed(1)}" cy="${(by + 7.4).toFixed(1)}" rx="3.3" ry="4.6" fill="${c}"/></g>`;
+    const ts = kind === 'bday' ? [.1, .3, .5, .7, .9] : [.2, .5, .8];
+    for (const t of ts) {
+      const bx = q(x1, cx, x2, t), by = q(3, cy, 3, t), c = cols[k++ % cols.length], del = (Math.random() * 2.6).toFixed(2);
+      if (kind === 'bday') deco += `<path class="flag" style="animation-delay:-${del}s;transform-origin:${bx.toFixed(1)}px ${by.toFixed(1)}px" d="M${(bx - 5).toFixed(1)} ${by.toFixed(1)}h10l-5 11z" fill="${c}"/>`;
+      else if (kind === 'easter') deco += `<g class="egg" style="animation-delay:-${del}s;transform-origin:${bx.toFixed(1)}px ${by.toFixed(1)}px"><line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by + 3).toFixed(1)}" stroke="currentColor" stroke-width="1"/><ellipse cx="${bx.toFixed(1)}" cy="${(by + 8.6).toFixed(1)}" rx="4" ry="5.4" fill="${c}"/><path d="M${(bx - 3.6).toFixed(1)} ${(by + 8.2).toFixed(1)}l1.8-1.6 1.8 1.6 1.8-1.6 1.8 1.6" stroke="#fff" stroke-width="1.1" fill="none" stroke-linejoin="round"/></g>`;
+      else deco += `<g class="bulb" style="color:${c};animation-delay:-${del}s"><rect x="${(bx - 1.7).toFixed(1)}" y="${by.toFixed(1)}" width="3.4" height="3.2" rx=".7" fill="#4b5563"/><ellipse cx="${bx.toFixed(1)}" cy="${(by + 7.4).toFixed(1)}" rx="3.3" ry="4.6" fill="${c}"/></g>`;
     }
   }
-  g.innerHTML = `<svg width="${w}" height="30" viewBox="0 0 ${w} 30"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".6"/>${bulbs}</svg>`;
+  g.innerHTML = `<svg width="${w}" height="30" viewBox="0 0 ${w} 30"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".6"/>${deco}</svg>`;
 }
-function applyXmas(){
-  const on = xmasOn();
-  document.documentElement.classList.toggle('xmas', on);
-  if (on) startSnow(); else stopSnow();
+function applySeason(){
+  const s = season(), b = bdayToday(), r = document.documentElement.classList;
+  r.toggle('xmas', s === 'xmas'); r.toggle('ny', s === 'ny'); r.toggle('easter', s === 'easter'); r.toggle('bday', b);
+  if (s === 'xmas') startSnow('snow'); else if (s === 'ny') startSnow('fireworks'); else if (s === 'easter') startSnow('petals'); else stopSnow();
   drawGarland(true);
 }
-applyXmas();
+const applyXmas = applySeason;
+const seasonSig = () => [season(), bdayToday()].join();
+let lastSeasonSig = seasonSig();
+applySeason();
 if (window.ResizeObserver) new ResizeObserver(() => drawGarland()).observe(document.getElementById('topbar'));
 if (window.matchMedia) {
   const mm = (q, f) => { const m = matchMedia(q); m.addEventListener ? m.addEventListener('change', f) : m.addListener && m.addListener(f); };
-  mm('(prefers-color-scheme: dark)', () => { if (xmasOn()) startSnow(); });
-  mm('(prefers-reduced-motion: reduce)', () => applyXmas());
+  mm('(prefers-color-scheme: dark)', () => { if (season()) applySeason(); });
+  mm('(prefers-reduced-motion: reduce)', () => applySeason());
 }
-// novi dan (npr. aplikacija otvorena preko ponoći) – provjeri treba li uključiti ili isključiti ugođaj
-document.addEventListener('visibilitychange', () => { if (!document.hidden && xmasOn() !== document.documentElement.classList.contains('xmas')) applyXmas(); });
+// novi dan (npr. aplikacija otvorena preko ponoći) – provjeri treba li promijeniti ugođaj
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const sig = seasonSig(); if (sig !== lastSeasonSig) { lastSeasonSig = sig; applySeason(); if (typeof render === 'function' && user) render(); }
+});
 const XMAS_LABEL = { auto: _t("automatski"), on: _t("uključen"), off: _t("isključen") };
 function chooseXmas(){
-  openSheet(`<h2>${_t("🎄 Božićni ugođaj")}</h2>
-    <p class="muted small">${_t("Snijeg koji pada, lampice ispod naslova i Djedova kapa na gumbu ＋.")}</p>
-    ${[['on', _t("🎄 Uključen")], ['auto', _t("📅 Automatski (od 18. 11. do Sveta tri kralja)")], ['off', _t("🚫 Isključen")]].map(([k, l]) =>
-      `<button class="btn ${xmasMode === k ? 'primary' : ''}" onclick="setXmas('${k}')">${l}</button>`).join('')}
-    ${reducedMotion() ? ('<p class="muted small">' + _t("Na mobitelu je uključeno smanjenje animacija, pa snijeg ne pada (lampice i kapa ostaju).") + '</p>') : ''}`);
+  const row = (key, title, desc) => `<div style="margin:14px 0 6px"><b>${title}</b><div class="muted small">${desc}</div></div>
+    <div class="seg seg-sm">${['auto', 'on', 'off'].map(m => `<button class="${seasonMode[key] === m ? 'on' : ''}" onclick="setSeason('${key}','${m}')">${{ auto: _t("Automatski"), on: _t("Uključen"), off: _t("Isključen") }[m]}</button>`).join('')}</div>`;
+  openSheet(`<h2>${_t("🎉 Blagdanski ugođaji")}</h2>
+    ${row('xmas', _t("🎄 Božić"), _t("Snijeg, lampice i Djedova kapa. Automatski od 18. 11. do Sveta tri kralja."))}
+    ${row('ny', _t("🎆 Nova godina"), _t("Vatromet, zlatne lampice i šeširići. Automatski 1. 1."))}
+    ${row('easter', _t("🐣 Uskrs"), _t("Cvjetne latice, pisanice i zečje uši. Automatski dva tjedna prije Uskrsa do Uskrsnog ponedjeljka."))}
+    ${reducedMotion() ? ('<p class="muted small">' + _t("Na mobitelu je uključeno smanjenje animacija, pa ništa ne pada po ekranu (ukrasi ostaju).") + '</p>') : ''}`);
 }
-function setXmas(m){ xmasMode = m; try { localStorage.setItem('xmas', m); } catch (e) {} applyXmas(); closeSheet(); render(); }
+function setSeason(k, m){
+  seasonMode[k] = m; if (k === 'xmas') xmasMode = m;
+  try { localStorage.setItem({ xmas: 'xmas', ny: 'nymode', easter: 'eastermode' }[k], m); } catch (e) {}
+  lastSeasonSig = seasonSig(); applySeason(); chooseXmas(); render();
+}
+const setXmas = m => setSeason('xmas', m);
+function seasonLabel(){ const s = season(); return s ? { xmas: _t("🎄 Božić"), ny: _t("🎆 Nova godina"), easter: _t("🐣 Uskrs") }[s] : _t("automatski"); }
+function chooseBday(){
+  openSheet(`<h2>${_t("🎂 Rođendan")}</h2>
+    <p class="muted small">${_t("Upiši datum rođenja i aplikacija će ti na rođendan čestitati, uz konfete. Datum ostaje samo na ovom mobitelu.")}</p>
+    <label>${_t("Datum rođenja")}<input id="bdIn" type="date" value="${esc(bday)}"></label>
+    <button class="btn primary" onclick="saveBday()">${_t("Spremi")}</button>
+    ${bday ? `<button class="btn" onclick="saveBday(true)">${_t("Ukloni")}</button>` : ''}`);
+}
+function saveBday(remove){
+  const v = remove ? '' : ($('#bdIn').value || '');
+  if (!remove && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return toast(_t("Odaberi datum"));
+  bday = v; try { v ? localStorage.setItem('bday', v) : localStorage.removeItem('bday'); localStorage.removeItem('bdayShown'); } catch (e) {}
+  lastSeasonSig = seasonSig(); applySeason(); closeSheet(); render(); maybeBdayConfetti();
+}
+// kartica na vrhu Pregleda (ili naslov u ploči s Joškom i Malcolmom)
+function topInfo(){
+  const now = today0(), y = now.getFullYear();
+  if (bdayToday()) {
+    const n = profile && profile.display_name, age = bdayAge();
+    return { ic: '🎂', t: n ? `${_t("Sretan rođendan")}, ${esc(n)}!` : `${_t("Sretan rođendan")}!`,
+      s: age ? (LANG === 'en' ? `Happy ${ordEn(age)} birthday – enjoy your day! 🎉` : `${age}. rođendan – uživaj u svom danu! 🎉`) : _t("Uživaj u svom danu! 🎉"), go: '', cls: 'bday-card' };
+  }
+  const s = season(); if (!s) return null;
+  if (s === 'xmas') return { ...xmasInfo(), cls: '' };
+  if (s === 'ny') return { ic: '🎆', t: LANG === 'en' ? `Happy New Year ${y}!` : `Sretna Nova ${y}. godina!`, s: _t("Neka bude puna uštede. 🐷"), go: '', cls: 'ny-card' };
+  const e = easterDate(y), diff = Math.round((e - now) / 864e5);
+  if (diff === 0) return { ic: '🐣', t: _t("Sretan Uskrs!"), s: _t("Uživaj u blagdanima. 🌷"), go: '', cls: 'easter-card' };
+  if (diff === -1) return { ic: '🐰', t: _t("Sretan Uskrsni ponedjeljak!"), s: _t("Uživaj u blagdanima. 🌷"), go: '', cls: 'easter-card' };
+  if (diff > 0) return { ic: '🐣', t: `${_t("Još")} ${diff} ${LANG === 'en' ? (diff === 1 ? 'day' : 'days') : diff % 10 === 1 && diff % 100 !== 11 ? 'dan' : 'dana'} ${_t("do Uskrsa")}`, s: _t("Vrijeme je za pisanice! 🥚"), go: '', cls: 'easter-card' };
+  return { ic: '🐣', t: _t("Sretan Uskrs!"), s: _t("Uživaj u blagdanima. 🌷"), go: '', cls: 'easter-card' };
+}
 function xmasCard(){
-  if (!xmasOn()) return '';
-  const { ic, t, s, go: go_ } = xmasInfo();
-  return `<div class="card xmas-card${go_ ? ' click' : ''}"${go_ ? ` onclick="${go_}"` : ''}><span class="xc-ic">${ic}</span><div><b>${t}</b><span>${s}</span></div></div>`;
+  const x = topInfo(); if (!x) return '';
+  return `<div class="card xmas-card ${x.cls}${x.go ? ' click' : ''}"${x.go ? ` onclick="${x.go}"` : ''}><span class="xc-ic">${x.ic}</span><div><b>${x.t}</b><span>${x.s}</span></div></div>`;
 }
 function xmasInfo(){
   const now = new Date(); now.setHours(0, 0, 0, 0);
@@ -1048,7 +1232,7 @@ const SUPABASE_URL = 'https://qkeepkdoqjibuuudlchk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_CI5Ou8vMT-Rk87g45lWg_g_wXAIR9Jb';
 // =====================================================================
 
-const VERSION = 'v19.2';
+const VERSION = 'v20';
 const MONTHS = [_t("Siječanj"),_t("Veljača"),_t("Ožujak"),_t("Travanj"),_t("Svibanj"),_t("Lipanj"),_t("Srpanj"),_t("Kolovoz"),_t("Rujan"),_t("Listopad"),_t("Studeni"),_t("Prosinac")];
 const DAYS = [_t("Nedjelja"),_t("Ponedjeljak"),_t("Utorak"),_t("Srijeda"),_t("Četvrtak"),_t("Petak"),_t("Subota")];
 const eur = new Intl.NumberFormat(LANG === 'en' ? 'en-IE' : 'hr-HR', {style:'currency', currency:'EUR'});
@@ -1287,6 +1471,7 @@ async function startApp(){
   if (akcija === 'stat') go('stat');
   else if (akcija === 'novi') openNew();
   else petGreet();
+  lastSeasonSig = seasonSig(); applySeason(); maybeBdayConfetti();
 }
 
 // ---------------- UČITAVANJE PODATAKA ----------------
@@ -2866,7 +3051,8 @@ const PET_MOOD_TXT = {
   neutral: (inc, exp) => !inc && !exp ? _t("Još nema unosa ovaj mjesec.") : _t("Taman – prihodi i troškovi su podjednaki."),
   sad: () => _t("Ovaj mjesec trošiš više nego zarađuješ."),
 };
-const pickLine = () => { let l; do { l = PET_LINES[Math.floor(Math.random() * PET_LINES.length)]; } while (petLine && l === petLine); return l; };
+const PET_BDAY = [Object.assign(['Joško', 'Sretan rođendan! 🎂'], { bday: 1 }), Object.assign(['Malcolm', 'Sretan rođendan! 🎉'], { bday: 1 })];
+const pickLine = () => { const pool = bdayToday() && Math.random() < .4 ? PET_BDAY : PET_LINES; let l; do { l = pool[Math.floor(Math.random() * pool.length)]; } while (petLine && l === petLine); return l; };
 const lineHtml = l => `<span class="pet-name">${l[0]}:</span> ${esc(l[1])}`;
 function petsArt(mood){
   const star = (x, y, sz, d) => `<svg class="pp-star" style="left:${x}%;top:${y}%;width:${sz}px;animation-delay:${d}s" viewBox="-6 -6 12 12"><path d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#facc15"/></svg>`;
@@ -2876,9 +3062,10 @@ function petsArt(mood){
   return `<img src="${PETS_IMG}" alt="Joško i Malcolm" draggable="false">${fx}<span class="pp-hat pp-hat-m"></span><span class="pp-hat pp-hat-p"></span>`;
 }
 function petsPanel(inc, exp){
-  const mood = petMood(inc, exp), x = xmasOn() ? xmasInfo() : null;
+  const mood = petMood(inc, exp), x = topInfo();
+  if (bdayToday() && (!petLine || !petLine.bday)) petLine = PET_BDAY[Math.floor(Math.random() * PET_BDAY.length)];
   if (!petLine) petLine = pickLine();
-  return `<div class="card pet-panel${x ? ' xmas-card' : ''}">
+  return `<div class="card pet-panel${x ? ' xmas-card ' + x.cls : ''}">
     <div class="pp-left">
       ${x ? `<div class="pp-title"${x.go ? ` onclick="${x.go}"` : ''}>${x.ic} ${x.t}</div>` : ''}
       <div class="bubble" id="ppLine">${lineHtml(petLine)}</div>
@@ -2937,7 +3124,7 @@ UVOZ IZVODA: CSV ili Excel izvod iz PBZ-a ili Revoluta („📂 Odaberi datoteku
 JOŠKO I MALCOLM: panda Joško i gljiva Malcolm na vrhu Pregleda (uključuju se u Postavke i ostalo → Joško i Malcolm). U oblačiću govore svoje rečenice (Malcolm: „Makom, najljepše ime...”, „MAAAAKOOOOOOM”, „De biu”, „Joko gup”, „Makom fit!”; Joško: „KAAAAAAJ”, „Di si biu”, „Kam ideš?”). Sretni su kad su prihodi veći od troškova, mirni kad su podjednaki, tužni kad je korisnik u minusu; dodir ih natjera da kažu nešto novo.
 ZAJEDNIČKI RAČUN U STATISTICI: troškovi i prihodi sa zajedničkog računa ulaze u statistiku, budžet i Pregled pola-pola – pola korisniku, pola partneru, bez obzira tko ih je upisao (u popisu unosa ispod iznosa piše „tvoj dio”).
 PARTNER: povezivanje kodom (Partner → tvoj kod pošalješ partneru ili upišeš njegov). Zajednički troškovi dijele se pola-pola i aplikacija računa tko kome duguje; „Podmirio sam” bilježi plaćanje. Privatni unosi i računi ostaju skriveni.
-POSTAVKE I OSTALO: ime, računi, kategorije, ponavljajući unosi, partner, uvoz izvoda, „⬇️ Izvoz u CSV (Excel)”, Jezik (hrvatski/engleski), Tema (kao na mobitelu/svijetla/tamna), Božićni ugođaj (snijeg, lampice; automatski od 18. 11. do 6. 1.), promjena lozinke, odjava, Dijagnostika (za rješavanje problema).
+POSTAVKE I OSTALO: ime, računi, kategorije, ponavljajući unosi, partner, uvoz izvoda, „⬇️ Izvoz u CSV (Excel)”, Jezik (hrvatski/engleski), Tema (kao na mobitelu/svijetla/tamna), Blagdanski ugođaji (Božić: snijeg i lampice, automatski 18. 11.–6. 1.; Nova godina: vatromet, automatski 1. 1.; Uskrs: latice i pisanice, automatski dva tjedna prije Uskrsa do Uskrsnog ponedjeljka – svaki Automatski/Uključen/Isključen), Rođendan (datum rođenja; na rođendan čestitka i konfete), promjena lozinke, odjava, Dijagnostika (za rješavanje problema).
 INSTALACIJA: Android Chrome ⋮ → „Instaliraj aplikaciju”; iPhone Safari → Dijeli → „Dodaj na početni zaslon”. Nova verzija se učita sama kad otvoriš aplikaciju; bez interneta se otvori, ali ne sprema. Zaboravljena lozinka: na prijavi „Zaboravljena lozinka?”.
 PITAJ CLAUDEA: ovaj razgovor; Claude može čitati i zbrajati unose, ali ne može ništa mijenjati ni dodavati. Bez vlastitog ključa: 15 pitanja i 40 računa dnevno; s vlastitim Claude API ključem (Postavke i ostalo → 🗝️ Vlastiti Claude ključ, ključ s platform.claude.com) troši se korisnikov kredit i ograničenja ne vrijede.`;
 const AI_TOOLS = [
@@ -3433,7 +3620,8 @@ function renderMore(){
     <div class="row-btn" onclick="chooseLang()"><span>🌐 ${LANG === 'en' ? 'Language · Jezik' : 'Jezik · Language'}</span><span class="muted">${LANG === 'en' ? 'English' : 'Hrvatski'} ›</span></div>
     <div class="row-btn" onclick="chooseTheme()"><span>${_t("🎨 Tema")}</span><span class="muted">${{ system: _t("kao na mobitelu"), light: _t("svijetla"), dark: _t("tamna") }[theme]} ›</span></div>
     <div class="row-btn" onclick="choosePets()"><span>🐼🍄 Joško i Malcolm</span><span class="muted">${petsOn ? _t("uključeni") : _t("isključeni")} ›</span></div>
-    <div class="row-btn" onclick="chooseXmas()"><span>${_t("🎄 Božićni ugođaj")}</span><span class="muted">${XMAS_LABEL[xmasMode]}${xmasMode === 'auto' && xmasOn() ? (' ' + _t("(sad uključen)")) : ''} ›</span></div>
+    <div class="row-btn" onclick="chooseXmas()"><span>${_t("🎉 Blagdanski ugođaji")}</span><span class="muted">${seasonLabel()} ›</span></div>
+    <div class="row-btn" onclick="chooseBday()"><span>${_t("🎂 Rođendan")}</span><span class="muted">${bday ? (LANG === 'en' ? `${+bday.slice(8, 10)} ${MSHORT[+bday.slice(5, 7) - 1]}` : `${+bday.slice(8, 10)}. ${+bday.slice(5, 7)}.`) : _t("nije upisan")} ›</span></div>
     <div class="row-btn" onclick="showNewPassword()"><span>${_t("🔑 Promijeni lozinku")}</span><span class="muted">›</span></div>
     <div class="row-btn" onclick="showDiag()"><span>${_t("🔧 Dijagnostika")}</span><span class="muted">›</span></div>
     <div class="row-btn" onclick="logout()"><span>${_t("🚪 Odjava")}</span></div></div>
