@@ -1,5 +1,5 @@
 -- =====================================================================
---  FINANCIJE – postavljanje baze u Supabaseu  (verzija 20)
+--  FINANCIJE – postavljanje baze u Supabaseu  (verzija 20.6)
 --  Pokreni CIJELU skriptu u: Supabase -> SQL Editor -> New query -> Run
 --  Sigurno ju je pokrenuti više puta – ništa se ne briše i ne duplicira.
 --  Usput napravi profil i kategorije za već registrirane korisnike.
@@ -360,6 +360,12 @@ create table if not exists public.ai_usage (
   created_at timestamptz not null default now()
 );
 alter table public.ai_usage add column if not exists kind text not null default 'racun';  -- racun / pitanje
+
+-- v20.6: čiji je unos na zajedničkom računu (self = onoga tko je upisao, other = njegovog partnera, half/prazno = pola-pola)
+alter table public.transactions add column if not exists joint_share text;
+alter table public.transactions drop constraint if exists transactions_joint_share_check;
+alter table public.transactions add constraint transactions_joint_share_check check (joint_share in ('self','other','half'));
+notify pgrst, 'reload schema';
 alter table public.ai_usage enable row level security;
 drop policy if exists ai_usage_all on public.ai_usage;
 create policy ai_usage_all on public.ai_usage for all to authenticated
