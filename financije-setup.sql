@@ -1,5 +1,5 @@
 -- =====================================================================
---  FINANCIJE – postavljanje baze u Supabaseu  (verzija 17)
+--  FINANCIJE – postavljanje baze u Supabaseu  (verzija 20)
 --  Pokreni CIJELU skriptu u: Supabase -> SQL Editor -> New query -> Run
 --  Sigurno ju je pokrenuti više puta – ništa se ne briše i ne duplicira.
 --  Usput napravi profil i kategorije za već registrirane korisnike.
@@ -316,6 +316,23 @@ $$;
 drop policy if exists accounts_partner_select on public.accounts;
 create policy accounts_partner_select on public.accounts for select to authenticated
   using (shared and user_id in (select p.partner_id from public.profiles p where p.id = auth.uid()));
+
+-- partner smije mijenjati naziv i stanje zajedničkog računa (ne i vlasnika ni to da je zajednički)
+drop policy if exists accounts_partner_update on public.accounts;
+create policy accounts_partner_update on public.accounts for update to authenticated
+  using (shared and user_id in (select p.partner_id from public.profiles p where p.id = auth.uid()))
+  with check (shared and user_id in (select p.partner_id from public.profiles p where p.id = auth.uid()));
+-- partner ne može preuzeti račun ni ukinuti mu zajedničko: vlasnik i "zajednički" ostaju kakvi jesu
+create or replace function public.accounts_guard() returns trigger language plpgsql as $$
+begin
+  if auth.uid() is not null and old.user_id <> auth.uid() then
+    new.user_id := old.user_id;
+    new.shared := old.shared;
+  end if;
+  return new;
+end $$;
+drop trigger if exists accounts_guard on public.accounts;
+create trigger accounts_guard before update on public.accounts for each row execute function public.accounts_guard();
 
 -- unosi: partner vidi zajedničke troškove i sve unose na zajedničkim računima
 drop policy if exists tx_select on public.transactions;
