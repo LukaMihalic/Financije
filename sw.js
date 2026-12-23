@@ -2,7 +2,7 @@
 // • omogućuje instalaciju kao aplikacije
 // • stranicu uvijek dohvaća svježu s interneta, a kopiju čuva za otvaranje bez interneta
 // • biblioteke s CDN-a (Supabase, QR čitač, Excel) čuva nakon prvog učitavanja
-const CACHE = 'financije-v2';
+const CACHE = 'financije-v3';
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)\//;
 
 self.addEventListener('install', () => self.skipWaiting());
