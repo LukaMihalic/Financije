@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Finance Rat</title>
+<title>FinanceRat</title>
 <meta name="theme-color" content="#0f766e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Finance Rat">
+<meta name="apple-mobile-web-app-title" content="FinanceRat">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-coin-180.png">
 <link rel="manifest" href="manifest.json">
@@ -943,7 +943,7 @@ const SUPABASE_URL = 'https://qkeepkdoqjibuuudlchk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_CI5Ou8vMT-Rk87g45lWg_g_wXAIR9Jb';
 // =====================================================================
 
-const VERSION = 'v21.9';
+const VERSION = 'v21.10';
 const MONTHS = [_t("Siječanj"),_t("Veljača"),_t("Ožujak"),_t("Travanj"),_t("Svibanj"),_t("Lipanj"),_t("Srpanj"),_t("Kolovoz"),_t("Rujan"),_t("Listopad"),_t("Studeni"),_t("Prosinac")];
 const DAYS = [_t("Nedjelja"),_t("Ponedjeljak"),_t("Utorak"),_t("Srijeda"),_t("Četvrtak"),_t("Petak"),_t("Subota")];
 const eur = new Intl.NumberFormat(LANG === 'en' ? 'en-IE' : 'hr-HR', {style:'currency', currency:'EUR'});
@@ -1082,7 +1082,7 @@ function showAuth(msg){
   $('#topbar').hidden = true; $('#nav').hidden = true; $('#fab').hidden = true; $('#calcFab').hidden = true;
   const reg = authMode === 'register';
   $('#app').innerHTML = `<div class="auth card">
-    <img class="logo" src="icon-coin-192.png" alt="" width="76" height="76"><h1>Finance Rat</h1>
+    <img class="logo" src="icon-coin-192.png" alt="" width="76" height="76"><h1>FinanceRat</h1>
     <p class="muted">${reg ? _t("Napravi račun") : _t("Prijavi se")}</p>
     ${reg ? ('<label>' + _t("Ime") + '<input id="aName" autocomplete="given-name" placeholder="' + _t("npr. Luka") + '"></label>') : ''}
     <label>Email<input id="aEmail" type="email" autocomplete="email"></label>
@@ -3749,7 +3749,7 @@ async function aiSystem(){
   const rl = (recs || []).filter(r => r.active !== false && r.user_id === user.id).map(r => `${r.note || aiCat(r)} ${r.amount} € (${r.kind === 'income' ? 'prihod' : 'trošak'}, ${r.day_of_month}. u mjesecu)`).join('; ');
   const b = partner ? balance() : 0;
   const en = LANG === 'en';
-  return `Ti si Claude, pomoćnik u aplikaciji za osobne financije "Finance Rat". Korisnik je ${profile ? profile.display_name : 'korisnik'}.
+  return `Ti si Claude, pomoćnik u aplikaciji za osobne financije "FinanceRat". Korisnik je ${profile ? profile.display_name : 'korisnik'}.
 ${en ? 'Answer in ENGLISH, using the English names of menus and buttons from the list below. Format amounts like €1,234.56.' : 'Odgovaraj na hrvatskom. Iznose piši kao 1.234,56 €.'}
 Pravila:
 - Za SVAKO pitanje o iznosima korisnikovih unosa pozovi alat (zbroj_unosa ili popis_unosa). Nikad ne nagađaj i ne zbrajaj sam – brojke uzmi iz rezultata alata. Za usporedbe pozovi alat s grupiranjem (npr. po mjesecu).
@@ -4145,7 +4145,7 @@ function renderMore(){
     <div class="row-btn" onclick="showNewPassword()"><span>${_t("🔑 Promijeni lozinku")}</span><span class="muted">›</span></div>
     <div class="row-btn" onclick="showDiag()"><span>${_t("🔧 Dijagnostika")}</span><span class="muted">›</span></div>
     <div class="row-btn" onclick="logout()"><span>${_t("🚪 Odjava")}</span></div></div>
-    <p class="muted small center">${esc(user.email)} · Finance Rat ${VERSION}</p>`;
+    <p class="muted small center">${esc(user.email)} · FinanceRat ${VERSION}</p>`;
 }
 const back = () => `<button class="btn link back" onclick="goBack()">${_t("‹ Natrag")}</button>`;
 
@@ -4588,7 +4588,7 @@ async function exportCsv(){
   }
   const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `finance-rat-${iso(new Date())}.csv`;
+  a.href = URL.createObjectURL(blob); a.download = `financerat-${iso(new Date())}.csv`;
   document.body.appendChild(a); a.click(); a.remove();
 }
 async function logout(){ closeDrawer(); await sb.auth.signOut(); user = null; profile = null; partner = null; showAuth(); }
