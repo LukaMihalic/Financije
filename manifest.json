@@ -1,7 +1,7 @@
 {
   "id": "financije-app",
-  "name": "Financije",
-  "short_name": "Financije",
+  "name": "Finance Rat",
+  "short_name": "Finance Rat",
   "description": "Praćenje troškova, prihoda, računa i štednje",
   "start_url": "./",
   "scope": "./",
